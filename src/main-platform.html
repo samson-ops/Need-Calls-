@@ -1,0 +1,121 @@
+<section class="pf-hero">
+  <div class="wrap">
+    <div class="pf-intro">
+      <span class="pill"><b>Platform</b>Your own lead portal</span>
+      <h1>Every lead, live, <em>in one place.</em></h1>
+      <p class="lede">Each NeedCalls customer gets a private login to our platform. Watch calls and leads arrive in real time, listen to recordings, and have every lead pushed straight into your CRM.</p>
+      <div class="cta"><a class="btn primary" href="index.html#form">Get live calls <svg width="18" height="18"><use href="#i-arrow"/></svg></a><a class="btn line" href="#"><svg width="18" height="18"><use href="#i-user"/></svg>Customer log in</a></div>
+    </div>
+
+    <figure class="dash-fig">
+      <div class="dash" role="img" aria-label="Mock-up of the NeedCalls customer dashboard with sample leads, calls and CRM sync status">
+        <div class="d-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="d-url"><svg width="12" height="12"><use href="#i-lock"/></svg>app.needcalls.com/dashboard</span></div>
+        <div class="d-body">
+          <aside class="d-side">
+            <img src="assets/needcalls-logo.png" alt="" class="d-logo">
+            <ul>
+              <li class="on"><svg width="16" height="16"><use href="#i-chart"/></svg>Dashboard</li>
+              <li><svg width="16" height="16"><use href="#i-phone"/></svg>Live feed<b>3</b></li>
+              <li><svg width="16" height="16"><use href="#i-user"/></svg>Leads</li>
+              <li><svg width="16" height="16"><use href="#i-mic"/></svg>Recordings</li>
+              <li><svg width="16" height="16"><use href="#i-target"/></svg>Campaigns</li>
+              <li><svg width="16" height="16"><use href="#i-plug"/></svg>Integrations</li>
+              <li><svg width="16" height="16"><use href="#i-dollar"/></svg>Billing</li>
+            </ul>
+            <div class="d-acct"><span>AC</span><div><b>Acme Roofing</b>Admin</div></div>
+          </aside>
+          <div class="d-main">
+            <div class="d-top"><div><b>Good morning, Alex</b><span>Here's what came in today</span></div><div class="d-tools"><span class="d-search"><svg width="14" height="14"><use href="#i-filter"/></svg>Search leads</span><span class="d-date">Today</span></div></div>
+            <div class="d-kpis">
+              <div><span>Leads today</span><b>38</b><em class="up">+12%</em></div>
+              <div><span>Calls connected</span><b>24</b><em class="up">+8%</em></div>
+              <div><span>Avg. call length</span><b>4m 12s</b><em>steady</em></div>
+              <div><span>Synced to CRM</span><b>38/38</b><em class="up">100%</em></div>
+            </div>
+            <div class="d-grid">
+              <div class="d-card d-chart"><div class="d-h"><b>Leads by hour</b><span><i class="k1"></i>Phone<i class="k2"></i>Web</span></div>
+                <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a57d6" stop-opacity=".28"/><stop offset="1" stop-color="#0a57d6" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="#eef1f7" stroke-width="1"><line x1="0" y1="35" x2="400" y2="35"/><line x1="0" y1="70" x2="400" y2="70"/><line x1="0" y1="105" x2="400" y2="105"/></g>
+                  <path d="M0 120 L40 108 L80 96 L120 70 L160 78 L200 50 L240 42 L280 58 L320 36 L360 44 L400 28 L400 140 L0 140Z" fill="url(#ga)"/>
+                  <path d="M0 120 L40 108 L80 96 L120 70 L160 78 L200 50 L240 42 L280 58 L320 36 L360 44 L400 28" fill="none" stroke="#0a57d6" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                  <path d="M0 128 L40 124 L80 116 L120 104 L160 110 L200 92 L240 96 L280 88 L320 82 L360 90 L400 76" fill="none" stroke="#8fb8ff" stroke-width="2.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <div class="d-axis"><span>8a</span><span>10a</span><span>12p</span><span>2p</span><span>4p</span><span>6p</span></div>
+              </div>
+              <div class="d-card d-crm"><div class="d-h"><b>CRM sync</b><span class="d-ok"><i></i>Connected</span></div>
+                <ul><li><span>Delivery</span><b>Real time</b></li><li><span>Method</span><b>API and webhook</b></li><li><span>Last push</span><b>12 sec ago</b></li><li><span>Failed</span><b>0</b></li></ul>
+              </div>
+            </div>
+            <div class="d-card d-feed"><div class="d-h"><b>Live feed</b><span class="d-ok"><i></i>Live</span></div>
+              <table><thead><tr><th>Lead</th><th>Type</th><th>Location</th><th>Status</th><th>CRM</th></tr></thead>
+              <tbody id="dfeed"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Mock-up with sample data for illustration</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band pf-feats">
+  <div class="wrap">
+    <div class="pf-row">
+      <div><span class="eyebrow">Live lead feed</span><h2>Watch every call and lead arrive</h2><p class="lede">The moment a phone lead connects or a web form is submitted, it appears in your feed with caller details, source and status. No waiting on spreadsheets or end-of-day reports.</p>
+        <ul class="pf-list"><li><svg width="18" height="18"><use href="#i-check"/></svg>Phone and web leads side by side</li><li><svg width="18" height="18"><use href="#i-check"/></svg>Call recordings on every phone lead</li><li><svg width="18" height="18"><use href="#i-check"/></svg>Filter by campaign, date or status</li></ul></div>
+      <div class="pf-card">
+        <div class="lc"><span class="ic"><svg width="20" height="20"><use href="#i-phone"/></svg></span><div><b>Inbound call connected</b><span>Roof repair · Tampa, FL · 5m 08s</span></div><span class="tag ok">Qualified</span></div>
+        <div class="lc"><span class="ic"><svg width="20" height="20"><use href="#i-mail"/></svg></span><div><b>Web lead submitted</b><span>Medicare plan · Phoenix, AZ</span></div><span class="tag ring">New</span></div>
+        <div class="lc"><span class="ic"><svg width="20" height="20"><use href="#i-mic"/></svg></span><div><b>Recording ready</b><span>Personal injury consult · 7m 31s</span></div><span class="play"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span></div>
+        <p class="pf-s">Sample entries</p>
+      </div>
+    </div>
+
+    <div class="pf-row rev">
+      <div><span class="eyebrow">CRM integration</span><h2>Leads go straight into your CRM</h2><p class="lede">Connect your CRM once and every lead is delivered automatically, in real time, with all its details. Prefer email or text alerts? Turn those on too.</p>
+        <ul class="pf-list"><li><svg width="18" height="18"><use href="#i-check"/></svg>Real-time delivery by API or webhook</li><li><svg width="18" height="18"><use href="#i-check"/></svg>Email and text notifications</li><li><svg width="18" height="18"><use href="#i-check"/></svg>Delivery status shown on every lead</li></ul></div>
+      <div class="pf-card flow">
+        <div class="fnode src"><img src="assets/needcalls-logo-white.png" alt="NeedCalls"></div>
+        <div class="fline"><i></i><i></i><i></i></div>
+        <div class="fhub"><span><svg width="18" height="18"><use href="#i-plug"/></svg>API</span><span><svg width="18" height="18"><use href="#i-arrow"/></svg>Webhook</span><span><svg width="18" height="18"><use href="#i-mail"/></svg>Email and text</span></div>
+        <div class="fline"><i></i><i></i><i></i></div>
+        <div class="fnode dst"><svg width="22" height="22"><use href="#i-building"/></svg><b>Your CRM</b><span class="d-ok"><i></i>Synced</span></div>
+      </div>
+    </div>
+
+    <div class="pf-row">
+      <div><span class="eyebrow">Your own login</span><h2>A private account for your whole team</h2><p class="lede">Every customer has a secure login. Add teammates, choose what each person can see, and keep your campaigns, leads and billing in one place.</p>
+        <ul class="pf-list"><li><svg width="18" height="18"><use href="#i-check"/></svg>Secure login for every customer</li><li><svg width="18" height="18"><use href="#i-check"/></svg>Team members with their own access</li><li><svg width="18" height="18"><use href="#i-check"/></svg>Campaign settings and billing in one place</li></ul></div>
+      <div class="pf-card lgcard">
+        <img src="assets/needcalls-logo.png" alt="" class="lg-mini">
+        <b>Customer log in</b>
+        <div class="lf"><span>Email</span><div>alex@acmeroofing.com</div></div>
+        <div class="lf"><span>Password</span><div>••••••••••</div></div>
+        <div class="lbtn">Log in</div>
+        <p class="pf-s">Illustration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap">
+    <div class="head c"><span class="eyebrow">Everything included</span><h2>Built for teams that live on the phone</h2></div>
+    <div class="grid6" id="pfg"></div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="cta-box">
+    <div>
+      <h2>See your leads in the platform this week</h2>
+      <p>Tell us your vertical and volume. We'll set up your campaign and your login together.</p>
+      <div class="cta"><a class="btn white" href="index.html#form">Get live calls <svg width="18" height="18"><use href="#i-arrow"/></svg></a><a class="btn ghost" href="#">Customer log in</a></div>
+    </div>
+    <dl>
+      <div><dt>Call us</dt><dd><a href="tel:+18668491152">+1 (866) 849-1152</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:Info@needcalls.com">Info@needcalls.com</a></dd></div>
+    </dl>
+  </div>
+</section>

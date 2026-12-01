@@ -1,0 +1,201 @@
+"""Builds the NeedCalls site.
+python3 -I build.py  ->  writes ../site/*.html (real multi-page site) and ../preview/index.html (single-file preview)."""
+import os,re,base64,hashlib,sys,html
+SRC=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(SRC); SITE=ROOT+'/site'; PREV=ROOT+'/preview'
+sys.path.insert(0,SRC)
+from services_data import SERVICES
+from visuals import V
+rd=lambda n: open(f'{SRC}/{n}').read()
+def I(n,s=18): return f'<svg width="{s}" height="{s}" aria-hidden="true"><use href="#i-{n}"/></svg>'
+css=open(SITE+'/assets/site.css').read(); ver=hashlib.md5(css.encode()).hexdigest()[:8]
+TOPBAR='<div class="topbar"><div class="in"><span>Live calls and leads for every vertical</span><nav aria-label="Contact"><a href="tel:+18668491152">'+I("phone",15)+'+1 (866) 849-1152</a><a class="em" href="mailto:Info@needcalls.com">'+I("mail",15)+'Info@needcalls.com</a></nav></div></div>'
+def header(active):
+    dd=''.join(f'<a href="{s["file"]}"><span class="ic">{I(s["icon"],18)}</span><span><b>{s["name"]}</b>{s["short"]}</span></a>' for s in SERVICES)
+    cur=lambda k:' aria-current="page"' if k==active else ''
+    mob=''.join(f'<a href="{s["file"]}">{s["name"]}</a>' for s in SERVICES)
+    return f'''<header id="hdr">
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="NeedCalls.com home"><img class="lg-l" src="assets/needcalls-logo.png" alt="NeedCalls.com" width="234" height="30"><img class="lg-d" src="assets/needcalls-logo-white.png" alt="" width="234" height="30"></a>
+    <nav class="links" aria-label="Main">
+      <a href="platform.html"{cur("platform")}>Platform</a><a href="how-it-works.html"{cur("how")}>How it works</a>
+      <div class="dd"><a class="dd-t" href="services.html"{cur("services")}>Services {I("chev",14)}</a><div class="dd-m"><div class="dd-g">{dd}</div><a class="dd-all" href="services.html">Compare all services {I("arrow",16)}</a></div></div>
+      <a href="index.html#industries">Industries</a><a href="index.html#why">Compliance</a>
+    </nav>
+    <div class="nav-r"><a class="login" href="#" aria-label="Customer log in">{I("user")}<span>Customer log in</span></a><a class="btn primary" href="index.html#form">Get live calls</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobnav" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </div>
+  <div class="mob" id="mobnav" hidden>
+    <a href="index.html">Home</a><a href="platform.html">Platform</a><a href="how-it-works.html">How it works</a>
+    <span class="mob-h">Services</span><a href="services.html">All services</a>{mob}
+    <a href="index.html#industries">Industries</a><a href="index.html#why">Compliance</a><a href="#">Customer log in</a>
+    <a class="btn primary" href="index.html#form" style="margin-top:10px">Get live calls</a>
+  </div>
+</header>'''
+def footer():
+    sv=''.join(f'<li><a href="{s["file"]}">{s["name"]}</a></li>' for s in SERVICES)
+    return f'''<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="brand" href="index.html" aria-label="NeedCalls.com home"><img src="assets/needcalls-logo-white.png" alt="NeedCalls.com" width="218" height="28"></a><p style="margin-top:18px;max-width:36ch">Live calls, web leads and local marketing for businesses in every vertical.</p></div>
+      <div><h4>Services</h4><ul>{sv}<li><a href="services.html">All services</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="index.html#industries">Industries</a></li><li><a href="index.html#why">Compliance</a></li><li><a href="#">Customer log in</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+18668491152">+1 (866) 849-1152</a></li><li><a href="mailto:Info@needcalls.com">Info@needcalls.com</a></li><li><a href="index.html#form">Request a proposal</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> NeedCalls.com. All rights reserved.</span><span>Privacy policy · Terms of service · TCPA disclosure</span></div>
+  </div>
+</footer>'''
+COMMON_JS='''{const h=document.getElementById('hdr');const f=()=>h.classList.toggle('sc',scrollY>8);addEventListener('scroll',f,{passive:true});f();
+const b=h.querySelector('.menu-btn'),m=document.getElementById('mobnav');
+b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.hidden=!o});
+m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.hidden=true}});
+document.getElementById('yr').textContent=new Date().getFullYear();}'''
+def cta(title,text):
+    return f'''<section class="cta-band" id="contact">
+  <div class="cta-box">
+    <div><h2>{title}</h2><p>{text}</p>
+      <div class="cta"><a class="btn white" href="index.html#form">Get started {I("arrow")}</a><a class="btn ghost" href="tel:+18668491152">Call +1 (866) 849-1152</a></div></div>
+    <dl><div><dt>Call us</dt><dd><a href="tel:+18668491152">+1 (866) 849-1152</a></dd></div><div><dt>Email</dt><dd><a href="mailto:Info@needcalls.com">Info@needcalls.com</a></dd></div></dl>
+  </div>
+</section>'''
+def service_main(s):
+    inc=''.join(f'<div class="why"><span class="ic">{I(i,20)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in s["inc"])
+    steps=''.join(f'<li class="svs"><span class="num">{k+1}</span><h3>{t}</h3><p>{d}</p></li>' for k,(t,d) in enumerate(s["steps"]))
+    get=''.join(f'<li>{I("check")}{g}</li>' for g in s["get"])
+    faq=''.join(f'<details{" open" if k==0 else ""}><summary>{q}<span aria-hidden="true">{I("chev")}</span></summary><p>{a}</p></details>' for k,(q,a) in enumerate(s["faq"]))
+    rel=''.join(f'<a class="relc" href="{o["file"]}"><span class="ic">{I(o["icon"],20)}</span><b>{o["name"]}</b><span>{o["short"]}</span><em>Learn more {I("arrow",14)}</em></a>' for o in SERVICES if o is not s)
+    checks=''.join(f'<li>{I("check")}{c}</li>' for c in s["checks"])
+    return f'''<section class="sv-hero">
+  <div class="wrap sv-hg">
+    <div>
+      <a class="crumb" href="services.html">Services</a>
+      <span class="pill"><b>{s["cat"]}</b>{s["name"]}</span>
+      <h1>{s["h1"]}</h1>
+      <p class="lede">{s["lede"]}</p>
+      <div class="cta"><a class="btn primary" href="index.html#form">Get started {I("arrow")}</a><a class="btn line" href="tel:+18668491152">{I("phone")}Call us</a></div>
+      <ul class="checks">{checks}</ul>
+    </div>
+    <figure class="sv-fig">{V[s["slug"]]}<figcaption>Illustration</figcaption></figure>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="head c"><span class="eyebrow">What's included</span><h2>{s["inc_title"]}</h2><p class="lede">{s["inc_lede"]}</p></div>
+    <div class="grid6">{inc}</div>
+  </div>
+</section>
+<section class="band mist">
+  <div class="wrap">
+    <div class="head c"><span class="eyebrow">How it works</span><h2>Four steps to results</h2></div>
+    <ol class="svsteps">{steps}</ol>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap sv-two">
+    <div><span class="eyebrow">Who it's for</span><h2>Built for businesses like yours</h2><p class="lede">{s["who"]}</p>
+      <dl class="sv-facts"><div><dt>How you pay</dt><dd>{s["pay"]}</dd></div><div><dt>Best for</dt><dd>{s["best"]}</dd></div></dl></div>
+    <div class="sv-get"><h3>What you get</h3><ul>{get}</ul><a class="btn white" href="index.html#form">Request a proposal {I("arrow")}</a></div>
+  </div>
+</section>
+<section class="band mist">
+  <div class="wrap faq-wrap">
+    <div><span class="eyebrow">Questions</span><h2>{s["name"]} FAQ</h2><p class="lede">Still have questions? Call <a href="tel:+18668491152">+1 (866) 849-1152</a> or email <a href="mailto:Info@needcalls.com">Info@needcalls.com</a>.</p></div>
+    <div class="faq">{faq}</div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap"><div class="head"><span class="eyebrow">More services</span><h2>Combine services for more growth</h2></div><div class="rel">{rel}</div></div>
+</section>
+{cta("Ready to get started with "+s["name"].lower()+"?","Tell us about your business and goals. We'll recommend the right plan and send a proposal.")}'''
+def services_main():
+    def card(s,big):
+        get=''.join(f'<li>{I("check",16)}{g}</li>' for g in s["get"][:3])
+        return f'''<a class="svx{' big' if big else ''}" href="{s["file"]}"><span class="ic">{I(s["icon"],22)}</span><span class="svx-pay">{s["pay"]}</span><h3>{s["name"]}</h3><p>{s["short"]}</p><ul>{get}</ul><em>Explore {s["name"] if s["name"].isupper() or s["name"].startswith("PPC") else s["name"].lower()} {I("arrow",16)}</em></a>'''
+    a=''.join(card(s,True) for s in SERVICES[:2]); b=''.join(card(s,False) for s in SERVICES[2:])
+    rows=''.join(f'<tr><td data-l="Service"><a href="{s["file"]}"><b>{s["name"]}</b></a></td><td data-l="How you pay">{s["pay"]}</td><td data-l="Who funds the ads">{"We do" if s["cat"]=="Pay for results" else "You, in your own account" if s["slug"]=="ppc" else "Not applicable"}</td><td data-l="Best for">{s["best"]}</td></tr>' for s in SERVICES)
+    return f'''<section class="hw-hero">
+  <div class="wrap"><div class="pf-intro">
+    <span class="pill"><b>Services</b>Five ways to grow</span>
+    <h1>Every way to make <em>your phone ring.</em></h1>
+    <p class="lede">Buy live calls and web leads and pay only for results, or let us grow your own channels with SEO, paid search and local optimization. Use one service or combine them.</p>
+    <div class="cta"><a class="btn primary" href="index.html#form">Get a recommendation {I("arrow")}</a><a class="btn line" href="#compare">Compare services</a></div>
+  </div></div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="sv-grp"><div><span class="eyebrow">Pay for results</span><h2>We fund the marketing. You pay per lead.</h2></div><p class="lede">No ad budget and no management fees. You pay a set price for each qualified call or verified web lead we deliver.</p></div>
+    <div class="svx-a">{a}</div>
+    <div class="sv-grp" style="margin-top:clamp(56px,8vw,96px)"><div><span class="eyebrow">Grow your own channels</span><h2>Build visibility you own.</h2></div><p class="lede">Managed marketing services that grow your website, ad account and Google profile into steady sources of customers.</p></div>
+    <div class="svx-b">{b}</div>
+  </div>
+</section>
+<section class="band mist" id="compare">
+  <div class="wrap">
+    <div class="head c"><span class="eyebrow">Compare</span><h2>Which service is right for you?</h2><p class="lede">Not sure? Tell us your goals and we'll recommend a mix.</p></div>
+    <div class="cmp"><table class="stack"><thead><tr><th>Service</th><th>How you pay</th><th>Who funds the ads</th><th>Best for</th></tr></thead><tbody>{rows}</tbody></table></div>
+  </div>
+</section>
+{cta("Not sure where to start?","Tell us about your business and we'll recommend the right service, or combination, for your goals.")}'''
+def homepage_services():
+    a=''.join(f'''<a class="svx{' big dark' if k==0 else ' big'}" href="{s["file"]}"><span class="ic">{I(s["icon"],22)}</span><span class="svx-pay">{s["pay"]}</span><h3>{s["name"]}</h3><p>{s["short"]}</p><em>Learn more {I("arrow",16)}</em></a>''' for k,s in enumerate(SERVICES[:2]))
+    b=''.join(f'''<a class="svx" href="{s["file"]}"><span class="ic">{I(s["icon"],22)}</span><span class="svx-pay">{s["pay"]}</span><h3>{s["name"]}</h3><p>{s["short"]}</p><em>Learn more {I("arrow",16)}</em></a>''' for s in SERVICES[2:])
+    return f'''<section class="band mist" id="services">
+  <div class="wrap">
+    <div class="sv-grp"><div><span class="eyebrow">Services</span><h2>Five ways we grow your business</h2></div><p class="lede">Pay per result with live calls and web leads, or grow your own channels with SEO, PPC and local optimization. <a href="services.html">Compare all services</a>.</p></div>
+    <div class="svx-a">{a}</div><div class="svx-b" style="margin-top:20px">{b}</div>
+  </div>
+</section>'''
+# page list: (file, view id, active nav, title, main html, script)
+home=rd('main-home.html'); a=home.index('<section class="band mist" id="services">'); b=home.index('</section>',a)+10
+home=home[:a]+homepage_services()+home[b:]
+PAGES=[("index.html","home","","NeedCalls | Live calls and leads for every vertical",home,rd('script-home.js')),
+ ("platform.html","platform","platform","NeedCalls platform",rd('main-platform.html'),rd('script-platform.js')),
+ ("how-it-works.html","how-it-works","how","How NeedCalls works",rd('main-how.html'),rd('script-how.js')),
+ ("services.html","all-services","services","NeedCalls services",services_main(),"")]+[
+ (s["file"],s["slug"],"services",f'{s["name"]} | NeedCalls',service_main(s),"") for s in SERVICES]
+sprite=rd('sprite.html')
+def head(title): return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v={ver}">
+</head>
+<body>
+'''
+for fn,vid,act,title,main,js in PAGES:
+    out=head(title)+sprite+TOPBAR+'\n'+header(act)+'\n\n<main id="top">\n'+main+'</main>\n\n'+footer()+'\n\n<script>\n{\n'+js+'\n'+COMMON_JS+'\n}\n</script>\n</body>\n</html>\n'
+    open(f'{SITE}/{fn}','w').write(out)
+# ---- single-file preview with hash-routed views ----
+L='data:image/png;base64,'+base64.b64encode(open(SITE+'/assets/needcalls-logo.png','rb').read()).decode()
+LW='data:image/png;base64,'+base64.b64encode(open(SITE+'/assets/needcalls-logo-white.png','rb').read()).decode()
+views=''
+for fn,vid,act,title,main,js in PAGES:
+    m=main if vid=='home' else main.replace('id="contact"',f'id="contact-{vid}"').replace('id="compare"',f'id="compare-{vid}"' if vid!='all-services' else 'id="compare"')
+    views+=f'<div id="{vid}" data-view data-title="{html.escape(title)}"{"" if vid=="home" else " hidden"} data-nav="{act}">\n{m}</div>\n'
+scripts=''.join(f'<script>\n{{\n{js}\n}}\n</script>\n' for *_,js in PAGES if js)
+router='''<script>
+{
+const nav=[...document.querySelectorAll('.links>a,.links .dd-t')];
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const el=h?document.getElementById(h):null;
+  const view=(el&&el.closest('[data-view]'))||document.getElementById('home');
+  document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v!==view);
+  nav.forEach(a=>{const t=a.getAttribute('href').slice(1);const on=t===view.id||(view.dataset.nav==='services'&&t==='all-services');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(!el||el===view||h==='top')scrollTo({top:0,behavior:'instant'});else requestAnimationFrame(()=>el.scrollIntoView());
+  document.title=view.dataset.title;};
+addEventListener('hashchange',route);route();
+}
+</script>'''
+pv=head("NeedCalls homepage")+sprite+TOPBAR+'\n'+header("")+'\n<main id="top">\n'+views+'</main>\n'+footer()+'\n'+scripts+'<script>\n{\n'+COMMON_JS+'\n}\n</script>\n'+router+'\n</body>\n</html>\n'
+pv=re.sub(r'<link rel="stylesheet" href="assets/site\.css[^"]*">',lambda m:'<style>\n'+css+'</style>',pv)
+fmap={p[0]:p[1] for p in PAGES}
+pv=re.sub(r'href="([a-z-]+\.html)#([^"]+)"',lambda m:f'href="#{m[2]}"',pv)
+pv=re.sub(r'href="([a-z-]+\.html)"',lambda m:f'href="#{"top" if m[1]=="index.html" else fmap[m[1]]}"',pv)
+pv=pv.replace(' aria-current="page"','')
+pv=pv.replace('src="assets/needcalls-logo-white.png"',f'src="{LW}"').replace('src="assets/needcalls-logo.png"',f'src="{L}"')
+assert 'assets/' not in pv and not re.search(r'href="[^"#]*\.html',pv)
+ids=re.findall(r'\sid="([^"]+)"',pv); dup=sorted({i for i in ids if ids.count(i)>1})
+os.makedirs(PREV,exist_ok=True); open(PREV+'/index.html','w').write(pv)
+print('pages',len(PAGES),'preview bytes',len(pv),'dup ids',dup)
