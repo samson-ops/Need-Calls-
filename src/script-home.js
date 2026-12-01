@@ -16,13 +16,14 @@ const industries=[
 ["cap","Education","Prospective students exploring programs, connected with schools and admissions teams.",["Degree programs","Trade schools","Online learning"]],
 ["plane","Travel","Travelers ready to book, connected to agencies and providers while they're planning.",["Vacation packages","Cruises","Timeshare"]],
 ["brief","Business services","Businesses looking for vendors and solutions, routed to B2B sales teams.",["Merchant services","Business funding","Software","Telecom"]]];
+const IND_HREF=__IND_HREF__;
 const indList=document.getElementById('ind-list'),indPanel=document.getElementById('ind-panel');
 indList.innerHTML=industries.map(([i,n],k)=>`<button class="itab" role="tab" id="itab-${k}" aria-controls="ind-panel" aria-selected="${k===0}" tabindex="${k===0?0:-1}" data-k="${k}">${ico(i,20)}${n}</button>`).join('')+`<a class="itab more" href="#form">${ico('arrow',20)}Don't see yours? Ask us</a>`;
 const showInd=k=>{const [i,n,d,x]=industries[k];
   indList.querySelectorAll('[role=tab]').forEach(t=>{const on=+t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
   indPanel.setAttribute('aria-labelledby','itab-'+k);
   indPanel.innerHTML=`<div class="ip-anim"><div class="ip-l"><div class="ip-top"><span class="ip-ic">${ico(i,32)}</span><div><small>Vertical</small><h3>${n}</h3></div></div><p>${d}</p>
-  <div class="ip-cta"><a class="btn primary" href="#form" data-ind="${n}">Get ${n.toLowerCase()} leads ${ico('arrow',18)}</a><span>Pay only for leads that qualify.</span></div></div>
+  <div class="ip-cta"><a class="btn primary" href="#form" data-ind="${n}">Get ${n==='Medicare'?n:n.toLowerCase()} leads ${ico('arrow',18)}</a><span>Pay only for leads that qualify.</span></div><a class="ip-more" href="${IND_HREF[k]}">Explore ${n==='Medicare'?n:n.toLowerCase()} leads ${ico('arrow',16)}</a></div>
   <div class="ip-grid"><div><h4>Common campaigns</h4><div class="ip-chips">${x.map(t=>`<span>${t}</span>`).join('')}</div></div>
   <div><h4>Available as</h4><div class="ip-av"><div><span class="ic">${ico('phone',16)}</span>Phone leads</div><div><span class="ic">${ico('mail',16)}</span>Web leads</div></div></div></div></div>`;};
 indList.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t){showInd(+t.dataset.k);t.scrollIntoView({block:'nearest',inline:'nearest'})}});
@@ -48,6 +49,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{cons
 /* contact form: preview only, nothing is sent */
 const form=document.getElementById('form'),err=document.getElementById('err');
 document.getElementById('f-ind').insertAdjacentHTML('beforeend',industries.map(([,n])=>`<option>${n}</option>`).join('')+'<option>Other</option>');
+try{const pre=sessionStorage.getItem('nc-ind');if(pre){const sel=document.getElementById('f-ind');if([...sel.options].some(o=>o.value===pre))sel.value=pre;sessionStorage.removeItem('nc-ind')}}catch(_){}
 document.getElementById('seg-type').innerHTML=['Phone leads','Web leads','Both'].map(o=>`<label class="sg"><input type="radio" name="type" value="${o}"><span>${o}</span></label>`).join('');
 const segT=document.getElementById('seg-type');segT.addEventListener('change',()=>{segT.classList.remove('bad');if(err.textContent.includes('looking'))err.textContent=''});
 form.addEventListener('submit',e=>{e.preventDefault();
