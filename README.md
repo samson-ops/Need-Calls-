@@ -10,3 +10,13 @@ Homepage for NeedCalls.com: live inbound calls (pay-per-call) and exclusive lead
 - Link the "Customer log in" button to your customer portal (currently "#").
 - Connect the quote form (top of the page) to your inbox or CRM. Right now it validates input and shows a thank-you screen, but sends nothing.
 - The call feed in the closing section is sample data for illustration.
+
+## Lead form setup
+
+The homepage form emails every submission to Info@needcalls.com through [Web3Forms](https://web3forms.com).
+
+1. Create a free access key at web3forms.com using Info@needcalls.com.
+2. In `src/script-home.js`, replace `PASTE_WEB3FORMS_ACCESS_KEY_HERE` with the key, then run `python3 src/build.py` (or edit `index.html` directly).
+3. Optional: set `webhookUrl` to a CRM or Zapier webhook to also receive each lead as JSON.
+
+Each lead includes name, phone, email, industry, lead type, page URL, referrer, UTM tags, time and the consent text shown.

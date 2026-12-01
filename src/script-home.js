@@ -46,13 +46,29 @@ list.innerHTML=pool.slice(0,4).map(c=>row(c)).join('');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const c=pool[n++%pool.length];list.insertAdjacentHTML('afterbegin',row(c,true));if(list.children.length>4)list.lastElementChild.remove();
   routed++;if(c[2]==='ok')qual++;document.getElementById('k1').textContent=routed;document.getElementById('k2').textContent=qual;},3200);
 
-/* contact form: preview only, nothing is sent */
+/* ---------------------------------------------------------------
+   LEAD FORM SETTINGS
+   1. Paste your Web3Forms access key below (free at web3forms.com,
+      created with Info@needcalls.com). Every submission is emailed there.
+   2. Optional: paste a CRM or Zapier webhook URL to also send each
+      submission there as JSON.
+---------------------------------------------------------------- */
+const NC_FORM={
+  web3formsKey:'PASTE_WEB3FORMS_ACCESS_KEY_HERE',
+  webhookUrl:''
+};
 const form=document.getElementById('form'),err=document.getElementById('err');
 document.getElementById('f-ind').insertAdjacentHTML('beforeend',industries.map(([,n])=>`<option>${n}</option>`).join('')+'<option>Other</option>');
 try{const pre=sessionStorage.getItem('nc-ind');if(pre){const sel=document.getElementById('f-ind');if([...sel.options].some(o=>o.value===pre))sel.value=pre;sessionStorage.removeItem('nc-ind')}}catch(_){}
 document.getElementById('seg-type').innerHTML=['Phone leads','Web leads','Both'].map(o=>`<label class="sg"><input type="radio" name="type" value="${o}"><span>${o}</span></label>`).join('');
 const segT=document.getElementById('seg-type');segT.addEventListener('change',()=>{segT.classList.remove('bad');if(err.textContent.includes('looking'))err.textContent=''});
-form.addEventListener('submit',e=>{e.preventDefault();
+const FALLBACK='Please call +1 (866) 849-1152 or email Info@needcalls.com and we will help right away.';
+const success=(name,ind,type)=>{const w=document.createElement('div');w.className='ok-wrap';
+  w.innerHTML='<div class="ok-c"><svg width="32" height="32" aria-hidden="true"><use href="#i-check"/></svg></div><h3></h3><p>We received your request. A member of the NeedCalls team will reach out within one business day.</p>';
+  w.querySelector('h3').textContent='Thanks, '+name.split(' ')[0]+'!';
+  const sum=document.createElement('div');sum.className='ok-sum';[ind,type].forEach(t=>{const x=document.createElement('span');x.textContent=t;sum.appendChild(x)});w.appendChild(sum);
+  form.replaceChildren(w);w.setAttribute('tabindex','-1');w.focus();};
+form.addEventListener('submit',async e=>{e.preventDefault();
   const req=[...form.querySelectorAll('[required]')];req.forEach(el=>el.closest('.fl').classList.toggle('bad',!el.value.trim()));
   const miss=req.filter(el=>!el.value.trim());
   if(miss.length){err.textContent='Please fill in: '+miss.map(el=>el.nextElementSibling.textContent).join(', ')+'.';miss[0].focus();return}
@@ -60,11 +76,22 @@ form.addEventListener('submit',e=>{e.preventDefault();
   const em=document.getElementById('f-email');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.closest('.fl').classList.add('bad');err.textContent='Please enter a valid email address.';em.focus();return}
   const ty=form.querySelector('input[name="type"]:checked');if(!ty){segT.classList.add('bad');err.textContent='Please choose what you are looking for: phone leads, web leads or both.';segT.querySelector('input').focus();return}
   err.textContent='';
-  const w=document.createElement('div');w.className='ok-wrap';
-  w.innerHTML='<div class="ok-c"><svg width="32" height="32"><use href="#i-check"/></svg></div><h3></h3><p>This is a preview, so nothing was sent. On the live site your details will go straight to the NeedCalls team.</p>';
-  w.querySelector('h3').textContent='Thanks, '+document.getElementById('f-name').value.trim().split(' ')[0]+'!';
-  const sum=document.createElement('div');sum.className='ok-sum';[document.getElementById('f-ind').value,ty.value].forEach(t=>{const x=document.createElement('span');x.textContent=t;sum.appendChild(x)});w.appendChild(sum);
-  form.replaceChildren(w);
+  const name=document.getElementById('f-name').value.trim(),ind=document.getElementById('f-ind').value;
+  // spam trap: real visitors never see or tick this box
+  if(form.querySelector('[name="botcheck"]').checked){success(name,ind,ty.value);return}
+  const q=new URLSearchParams(location.search),note=form.querySelector('.qf-note span');
+  const lead={name,phone:ph.value.trim(),email:em.value.trim(),industry:ind,lead_type:ty.value,
+    page:location.href,referrer:document.referrer||'Direct',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',
+    submitted_at:new Date().toISOString(),consent:note?note.textContent.trim():''};
+  if(!NC_FORM.web3formsKey||NC_FORM.web3formsKey.startsWith('PASTE_')){err.textContent='Our online form is being connected. '+FALLBACK;return}
+  const btn=form.querySelector('.go'),label=btn.innerHTML;btn.disabled=true;btn.classList.add('busy');btn.innerHTML='<i class="spin" aria-hidden="true"></i>Sending…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:NC_FORM.web3formsKey,subject:`New NeedCalls lead: ${name} (${ind}, ${ty.value})`,from_name:'NeedCalls.com website',replyto:lead.email,botcheck:false,...lead})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw new Error(j.message||'Send failed');
+    if(NC_FORM.webhookUrl)fetch(NC_FORM.webhookUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(lead)}).catch(()=>{});
+    success(name,ind,ty.value);
+  }catch(_){btn.disabled=false;btn.classList.remove('busy');btn.innerHTML=label;err.textContent='Sorry, your request did not go through. '+FALLBACK;}
 });
 form.addEventListener('input',e=>{const f=e.target.closest('.fl');if(f)f.classList.remove('bad')});form.addEventListener('change',e=>{const f=e.target.closest('.fl');if(f)f.classList.remove('bad')});
 
