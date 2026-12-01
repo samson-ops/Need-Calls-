@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeedCalls homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: corporate, calm, confident; plain sentences a buyer of calls trusts.
+   IDEA: a live call-routing console: calls arrive, get screened, ring through to the buyer.
+   PICTURE: hero console mock-up showing sample calls being qualified and connected.
+   COLOUR and TYPE: white ground, brand navy #0B1B44 dominant, brand blue #0A57D6 accent; Outfit (logo-like) + Inter.
+   LAYOUT: full-width navy hero, white content bands, navy CTA band and footer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a1330);--soft:light-dark(#f3f6fb,#101c40);--card:light-dark(#ffffff,#13214a);
+  --ink:light-dark(#0b1b44,#e8eefb);--muted:light-dark(#4a5778,#a9b6d6);--line:light-dark(#dfe5f0,#243461);
+  --navy:#0b1b44;--blue:#0a57d6;--blue2:light-dark(#0a57d6,#4d8bff);--sky:#8fb8ff;--ok:#12a36b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Outfit,Inter,sans-serif;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;text-wrap:balance;font-weight:700}
+h3{font-size:20px;line-height:1.25;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lede{font-size:17px;color:var(--muted);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:#0848b3}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}.btn.ghost:hover{border-color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:700;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--blue2);font-weight:700}.logo small{font-size:.8em;font-weight:600}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--muted);font-weight:500;padding:10px 0}.links a:hover{color:var(--ink)}
+.nav .btn{min-height:42px}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% 0%,#123a8f 0%,transparent 60%),var(--navy);color:#fff}
+.hero{padding-block:clamp(36px,5vw,64px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1 span{color:var(--sky)}
+.hero .lede{color:#c6d3f0;max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;color:#c6d3f0;font-size:15px}
+.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sky);margin-right:9px;vertical-align:middle}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* console mock-up */
+.console{background:#fff;color:#0b1b44;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.c-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #e6ebf4;flex-wrap:wrap}
+.c-top strong{font:600 15px Outfit,sans-serif}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ok)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,163,107,.5)}100%{box-shadow:0 0 0 10px rgba(18,163,107,0)}}
+.calls{list-style:none;margin:0;padding:6px 10px 10px}
+.call{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid #eef1f7}
+.call:last-child{border:0}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#eaf1ff;color:var(--blue)}
+.call .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.call .s{font-size:13px;color:#5a6787}
+.tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:#e3f6ee;color:#0b7a50}.tag.ring{background:#eaf1ff;color:var(--blue)}.tag.no{background:#f1f3f7;color:#5a6787}
+.c-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #e6ebf4;background:#f7f9fd}
+.c-foot div{padding:12px 16px;font-size:13px;color:#5a6787}.c-foot b{display:block;font:600 17px Outfit,sans-serif;color:#0b1b44}
+.sample{font-size:12px;color:#8fa1c8;margin-top:10px;text-align:right}
+.call.new{animation:slide .6s ease}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.live i,.call.new{animation:none}html{scroll-behavior:auto}}
+
+/* steps */
+.head{max-width:720px;margin-bottom:40px}
+.kicker{color:var(--blue2);font-weight:600;font-size:15px;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.step{padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--card);counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font:600 18px Outfit,sans-serif;margin-bottom:18px}
+.step p,.svc p,.why p{color:var(--muted);margin-top:8px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+.soft{background:var(--soft)}
+.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.svc{background:var(--card);border-radius:16px;padding:clamp(24px,3vw,40px);border:1px solid var(--line)}
+.svc .ic{width:52px;height:52px;border-radius:12px;margin-bottom:20px}
+.svc ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.svc li{padding-left:28px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/16px}
+@media(max-width:820px){.svcs{grid-template-columns:minmax(0,1fr)}}
+
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ind{padding:clamp(24px,3vw,32px);border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;flex-direction:column}
+.ind .ic{width:52px;height:52px;border-radius:12px;margin-bottom:18px}
+.ind p{color:var(--muted);margin-top:8px}
+.ind .ex{margin-top:auto;padding-top:18px;font-size:14px;color:var(--muted)}
+.ind .ex b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.inds{grid-template-columns:minmax(0,1fr)}}
+
+/* why */
+.whyg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.whys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.why h3{font-size:18px;display:flex;gap:10px;align-items:center}
+.why h3 .ic{width:34px;height:34px;border-radius:8px}
+@media(max-width:900px){.whyg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.whys{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.contact .lede{color:#c6d3f0}
+.contact dl{margin:28px 0 0;display:grid;gap:14px}
+.contact dt{font-size:13px;color:#8fa1c8}.contact dd{margin:0;font-weight:600}
+@media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* hero form */
+.verts{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.verts li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:500;font-size:15px;color:#e6edfb}
+.verts svg{color:var(--sky)}
+.qf{justify-self:end;width:100%;max-width:440px;background:#fff;color:#0b1b44;border-radius:18px;padding:24px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),0 0 90px -20px rgba(77,139,255,.55);scroll-margin-top:90px}
+.qf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#fh{font-size:22px}.fsub{font-size:14px;color:#5a6787;margin-top:2px}
+.qf-step{font-size:13px;font-weight:600;color:var(--blue);background:#eaf1ff;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.qf-bar{height:4px;background:#eef1f7;border-radius:4px;margin:16px 0 18px;overflow:hidden}
+.qf-bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--blue),#4d8bff);border-radius:4px;transition:width .4s ease}
+.qf-pane{animation:paneIn .35s ease}
+@keyframes paneIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.ql{font-size:14px;font-weight:600;margin:14px 0 8px}.ql:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile,.sg{position:relative;cursor:pointer}
+.tile input,.sg input{position:absolute;opacity:0;width:1px;height:1px}
+.tile span{display:grid;justify-items:center;gap:6px;padding:14px 6px 12px;border:1.5px solid #dfe5f0;border-radius:12px;text-align:center;font-weight:600;font-size:13px;line-height:1.25;color:#0b1b44;transition:border-color .15s,background .15s,box-shadow .15s}
+.tile span i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#eef3fc;color:var(--blue);transition:background .15s,color .15s}
+.tile:hover span{border-color:#a9c3f2}
+.tile input:checked+span{border-color:var(--blue);background:#f3f7ff;box-shadow:0 0 0 3px rgba(10,87,214,.14)}
+.tile input:checked+span i{background:var(--blue);color:#fff}
+.tile input:checked+span::after{content:"";position:absolute;top:7px;right:7px;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#eef1f7;border-radius:11px;padding:4px}
+.sg span{display:grid;place-items:center;min-height:40px;border-radius:8px;font-size:14px;font-weight:600;color:#4a5778;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
+.sg:hover span{color:#0b1b44}
+.sg input:checked+span{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(11,27,68,.15)}
+.tile input:focus-visible+span,.sg input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.full{grid-column:1/-1}
+.fl{position:relative;display:block}
+.fl input{width:100%;height:54px;padding:20px 13px 6px;font:16px Inter,sans-serif;color:#0b1b44;background:#f7f9fd;border:1.5px solid #dfe5f0;border-radius:11px;transition:border-color .15s,background .15s,box-shadow .15s}
+.fl span{position:absolute;left:14px;top:16px;font-size:15px;color:#6b7896;pointer-events:none;transition:top .15s,font-size .15s,color .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 24px)}
+.fl input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(10,87,214,.14)}
+.fl input:focus+span,.fl input:not(:placeholder-shown)+span{top:6px;font-size:13px;color:var(--blue)}
+.fl.bad input{border-color:#c4231a}
+.go{width:100%;margin-top:16px;min-height:50px;box-shadow:0 10px 22px -10px rgba(10,87,214,.8)}
+.go svg{transition:transform .15s}.go:hover svg{transform:translateX(3px)}
+.qf-row{display:flex;gap:10px;align-items:center}.qf-row .go{flex:1}
+.back{margin-top:16px;min-height:50px;padding:0 16px;border:1.5px solid #dfe5f0;background:#fff;border-radius:10px;font:600 15px Inter,sans-serif;color:#4a5778;cursor:pointer}
+.back:hover{border-color:#a9c3f2;color:#0b1b44}.back:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.err{color:#c4231a;font-size:13px;font-weight:500;margin-top:10px}.err:empty{display:none}
+.qf-note{display:flex;align-items:center;gap:7px;justify-content:center;font-size:13px;color:#6b7896;margin-top:14px}
+.qf-note svg{color:var(--ok);flex:none}
+.ok-wrap{text-align:center;padding:18px 4px 6px;animation:paneIn .35s ease}
+.ok-c{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#e3f6ee;display:grid;place-items:center;color:var(--ok)}
+.ok-wrap h3{font-size:22px}.ok-wrap p{color:#5a6787;margin-top:8px;font-size:15px}
+.ok-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.ok-sum span{font-size:13px;font-weight:600;background:#eaf1ff;color:var(--blue);padding:5px 10px;border-radius:999px}
+@media(max-width:900px){.qf{justify-self:stretch;max-width:560px}}
+@media(max-width:420px){.qf{padding:18px}.flds{grid-template-columns:minmax(0,1fr)}.tile span{font-size:13px;padding:12px 4px}}
+@media(prefers-reduced-motion:reduce){.qf-pane,.ok-wrap{animation:none}.qf-bar i{transition:none}}
+
+footer{background:#081433;color:#a9b6d6;padding:48px max(5vw,16px) 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer .logo{color:#fff}footer .logo b{color:#4d8bff}
+footer h4{color:#fff;font:600 15px Outfit,sans-serif;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{border-top:1px solid #1d2b55;margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+@media(max-width:760px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></g></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 11l4-4 4 2 3-2 4 1 5 3M2 11l7 7c.8.8 2 .8 2.8 0l1.2-1.2M22 10l-6 6-3-3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11l9-8 9 8v10H3z M9 21v-6h6v6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 5h14v11H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></g></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.6-2.4a4 4 0 0 0-5-5L2 10l8-8z"/></symbol>
+</svg>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">Need<b>Calls</b><small>.com</small></a>
+    <div class="links">
+      <a href="#how">How it works</a><a href="#services">Services</a><a href="#industries">Industries</a><a href="#why">Why NeedCalls</a>
+    </div>
+    <a class="btn primary" href="#form">Get calls</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Live phone calls from customers <span>ready to buy.</span></h1>
+      <p class="lede">Pay-per-call and exclusive leads, screened to your criteria and delivered in real time.</p>
+      <ul class="verts"><li><svg width="18" height="18" aria-hidden="true"><use href="#i-home"/></svg>Home services</li><li><svg width="18" height="18" aria-hidden="true"><use href="#i-truck"/></svg>Auto transport</li><li><svg width="18" height="18" aria-hidden="true"><use href="#i-heart"/></svg>Health insurance</li></ul>
+      <ul class="ticks"><li>Pay only for qualified calls</li><li>Your areas and hours</li><li>Consent-based sourcing</li></ul>
+    </div>
+    <form class="qf" id="form" novalidate aria-labelledby="fh">
+      <div class="qf-top"><div><h3 id="fh">Get live calls</h3><p class="fsub">Takes 30 seconds. No commitment.</p></div><span class="qf-step" id="stepn">Step 1 of 2</span></div>
+      <div class="qf-bar" aria-hidden="true"><i id="bar"></i></div>
+      <div class="qf-pane" id="p1">
+        <p class="ql" id="l-ind">Your industry</p>
+        <div class="tiles" role="radiogroup" aria-labelledby="l-ind" id="tiles"></div>
+        <p class="ql" id="l-type">You want</p>
+        <div class="seg" role="radiogroup" aria-labelledby="l-type" id="seg-type"></div>
+        <p class="ql" id="l-vol">Daily volume</p>
+        <div class="seg" role="radiogroup" aria-labelledby="l-vol" id="seg-vol"></div>
+        <p class="err" id="err1" role="alert"></p>
+        <button type="button" class="btn primary go" id="next">Continue<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="qf-pane" id="p2" hidden>
+        <div class="flds">
+          <label class="fl"><input id="f-name" name="name" autocomplete="name" placeholder=" " required><span>Full name</span></label>
+          <label class="fl"><input id="f-co" name="company" autocomplete="organization" placeholder=" " required><span>Company</span></label>
+          <label class="fl"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><span>Work email</span></label>
+          <label class="fl"><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder=" " required><span>Phone</span></label>
+          <label class="fl full"><input id="f-area" name="areas" placeholder=" "><span>Areas you serve (optional)</span></label>
+        </div>
+        <p class="err" id="err2" role="alert"></p>
+        <div class="qf-row"><button type="button" class="back" id="back">Back</button><button type="submit" class="btn primary go">Get my proposal</button></div>
+      </div>
+      <p class="qf-note"><svg width="15" height="15" aria-hidden="true"><use href="#i-shield"/></svg>We only use your details to contact you about NeedCalls.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><p class="kicker">How it works</p><h2>From campaign setup to ringing phones in three steps</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Tell us who you want</h3><p>Pick your industry, service areas, business hours, daily caps and the qualifying questions a caller must meet.</p></div>
+      <div class="step"><h3>We generate and screen demand</h3><p>Our marketing reaches consumers searching for your service. Every call and lead is filtered against your criteria before it reaches you.</p></div>
+      <div class="step"><h3>You talk to customers</h3><p>Qualified callers are transferred live to your phone line, or leads arrive in your CRM or inbox the moment they're submitted.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="services">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Services</p><h2>Two ways to grow your pipeline</h2><p class="lede">Use one or both. Many customers start with live calls and add leads to fill their team's open hours.</p></div>
+    <div class="svcs">
+      <article class="svc">
+        <div class="ic"><svg width="26" height="26"><use href="#i-phone"/></svg></div>
+        <h3>Pay-per-call: live inbound calls</h3>
+        <p>Real consumers calling with intent, transferred in real time to your sales team or call center. You're billed only for calls that meet your agreed duration and qualification rules.</p>
+        <ul><li>Live transfers or direct inbound calls</li><li>Call recordings and caller details for every connection</li><li>Duplicate and out-of-area calls filtered out</li><li>Volume controls by hour, day and region</li></ul>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg width="26" height="26"><use href="#i-user"/></svg></div>
+        <h3>Exclusive and verified leads</h3>
+        <p>Contact details from consumers who asked to hear from a provider like you, delivered instantly so your team can follow up while interest is high.</p>
+        <ul><li>Exclusive leads sold to one buyer only</li><li>Phone and email validation before delivery</li><li>Real-time delivery by API, CRM, email or text</li><li>Clear return policy for invalid leads</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="industries">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Industries</p><h2>Three verticals, built deep</h2><p class="lede">We focus on the markets we know best, so every campaign is tuned to how those customers actually shop and buy.</p></div>
+    <div class="inds" id="inds"></div>
+  </div>
+</section>
+
+<section class="band soft" id="why">
+  <div class="wrap whyg">
+    <div>
+      <p class="kicker">Why NeedCalls</p>
+      <h2>Quality you can measure, compliance you can count on</h2>
+      <p class="lede">Lead generation only works when the calls are real and the consent is clean. We treat both as the product, not an afterthought.</p>
+      <div class="cta"><a class="btn primary" href="#form">Request calls</a></div>
+    </div>
+    <div class="whys" id="whys"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Ready for more customer calls?</h2>
+      <p class="lede">Fill in the short form at the top of the page and a campaign manager will follow up with pricing and a launch plan.</p>
+      <div class="cta"><a class="btn primary" href="#form">Request a proposal</a></div>
+      <dl>
+        <div><dt>Sales</dt><dd>(000) 000-0000 · placeholder</dd></div>
+        <div><dt>Email</dt><dd>sales@needcalls.com · placeholder</dd></div>
+        <div><dt>Hours</dt><dd>Monday to Friday, business hours · placeholder</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="console" role="img" aria-label="Example call dashboard showing incoming calls being qualified and connected">
+        <div class="c-top"><strong>Today's call feed</strong><span class="live"><i></i>Live</span></div>
+        <ul class="calls" id="calls"></ul>
+        <div class="c-foot">
+          <div><b id="k1">24</b>Calls routed</div>
+          <div><b id="k2">19</b>Qualified</div>
+          <div><b>3m 42s</b>Avg. duration</div>
+        </div>
+      </div>
+      <p class="sample">Illustration with sample data, not real results</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top">Need<b>Calls</b><small>.com</small></a><p style="margin-top:12px;max-width:34ch">Live inbound calls and verified leads for home services, auto transport and health insurance.</p></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Pay-per-call</a></li><li><a href="#services">Exclusive leads</a></li><li><a href="#industries">Industries</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#why">Why NeedCalls</a></li><li><a href="#how">How it works</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Partners</h4><ul><li><a href="#form">Become a buyer</a></li><li><a href="#contact">Publisher partners</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> NeedCalls.com. All rights reserved.</span><span>Privacy policy · Terms of service · TCPA disclosure</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const ico=(id,s=22)=>`<svg width="${s}" height="${s}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const industries=[["home","Home services","Homeowners calling about repairs, replacements and installs, routed to contractors by ZIP code and job type.","Roofing, HVAC, plumbing, windows, remodeling and more"],["truck","Auto transport","Customers who need a vehicle shipped, connected with carriers and brokers while they're comparing quotes.","Open and enclosed transport, door-to-door, state-to-state"],["heart","Health insurance","Consumers shopping for coverage, transferred to licensed agents and agencies with consent captured up front.","Individual and family plans, Medicare, supplemental"]];
+const inds=document.getElementById('inds');
+inds.innerHTML=industries.map(([i,n,d,x])=>`<article class="ind"><span class="ic">${ico(i,26)}</span><h3>${n}</h3><p>${d}</p><p class="ex"><b>Common campaigns:</b> ${x}</p></article>`).join('');
+
+const whys=[["target","Precise targeting","Filter by ZIP code, state, time of day, caller attributes and your own qualifying questions."],
+["filter","Screened before you pay","Duplicate, out-of-area and short calls are filtered so your budget goes to real conversations."],
+["shield","Compliance first","Traffic is sourced with documented consumer consent and run with TCPA and DNC requirements in mind."],
+["mic","Full transparency","Call recordings, caller ID and source details let you audit every call you're billed for."],
+["chart","Real-time reporting","Watch volume, duration and conversion in one dashboard and adjust caps any time."],
+["handshake","A dedicated manager","One point of contact who tunes your campaign as your capacity and goals change."]];
+document.getElementById('whys').innerHTML=whys.map(([i,t,d])=>`<div class="why"><h3><span class="ic">${ico(i,18)}</span>${t}</h3><p>${d}</p></div>`).join('');
+
+/* sample call feed */
+const pool=[["Health plan enrollment","Dallas, TX","ok","Connected"],["Roof repair estimate","Tampa, FL","ok","Connected"],["Car shipping quote, FL to NY","Miami, FL","ring","Ringing"],["Medicare plan question","Phoenix, AZ","ok","Connected"],["HVAC service call","Columbus, OH","no","Out of area"],["Enclosed vehicle transport","Los Angeles, CA","ok","Connected"],["Water heater replacement","Denver, CO","ring","Ringing"],["Family health coverage","Charlotte, NC","no","Duplicate"]];
+const list=document.getElementById('calls');let n=0,routed=24,qual=19;
+const row=(c,isNew)=>`<li class="call${isNew?' new':''}"><span class="ic">${ico('phone',18)}</span><div><div class="t">${c[0]}</div><div class="s">${c[1]} · just now</div></div><span class="tag ${c[2]}">${c[3]}</span></li>`;
+list.innerHTML=pool.slice(0,4).map(c=>row(c)).join('');n=4;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(()=>{const c=pool[n++%pool.length];list.insertAdjacentHTML('afterbegin',row(c,true));if(list.children.length>4)list.lastElementChild.remove();
+  routed++;if(c[2]==='ok')qual++;document.getElementById('k1').textContent=routed;document.getElementById('k2').textContent=qual;},3200);
+
+/* two-step quote form: preview only, nothing is sent */
+const tl=document.getElementById('tiles');
+tl.innerHTML=industries.map(([i,n])=>`<label class="tile"><input type="radio" name="industry" value="${n}"><span><i>${ico(i,22)}</i>${n}</span></label>`).join('');
+const seg=(id,name,opts,def)=>{document.getElementById(id).innerHTML=opts.map(o=>`<label class="sg"><input type="radio" name="${name}" value="${o}"${o===def?' checked':''}><span>${o}</span></label>`).join('')};
+seg('seg-type','type',['Live calls','Leads','Both'],'Live calls');
+seg('seg-vol','volume',['1 to 10','10 to 50','50+'],'1 to 10');
+const form=document.getElementById('form'),p1=document.getElementById('p1'),p2=document.getElementById('p2'),bar=document.getElementById('bar'),stepn=document.getElementById('stepn');
+const val=n=>(form.querySelector(`input[name="${n}"]:checked`)||{}).value;
+const go=k=>{p1.hidden=k!==1;p2.hidden=k!==2;bar.style.width=k===1?'50%':'100%';stepn.textContent=`Step ${k} of 2`;
+  const f=(k===1?p1.querySelector('input'):document.getElementById('f-name'));if(f)f.focus({preventScroll:true})};
+document.getElementById('next').addEventListener('click',()=>{const e=document.getElementById('err1');
+  if(!val('industry')){e.textContent='Choose your industry to continue.';return}e.textContent='';go(2)});
+tl.addEventListener('change',()=>{document.getElementById('err1').textContent=''});
+document.getElementById('back').addEventListener('click',()=>go(1));
+form.addEventListener('submit',e=>{e.preventDefault();const err=document.getElementById('err2');
+  const req=[...p2.querySelectorAll('[required]')];req.forEach(el=>el.closest('.fl').classList.toggle('bad',!el.value.trim()));
+  const miss=req.filter(el=>!el.value.trim());
+  if(miss.length){err.textContent='Please fill in: '+miss.map(el=>el.nextElementSibling.textContent).join(', ')+'.';miss[0].focus();return}
+  const em=document.getElementById('f-email');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.closest('.fl').classList.add('bad');err.textContent='Please enter a valid work email.';em.focus();return}
+  err.textContent='';bar.style.width='100%';stepn.textContent='Done';
+  const w=document.createElement('div');w.className='ok-wrap';
+  w.innerHTML='<div class="ok-c"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3></h3><p>This is a preview, so nothing was sent. On the live site this request will go straight to your sales team.</p><div class="ok-sum"></div>';
+  w.querySelector('h3').textContent='Thanks, '+document.getElementById('f-name').value.trim().split(' ')[0]+'!';
+  const sum=w.querySelector('.ok-sum');[val('industry'),val('type'),val('volume')+' per day'].forEach(t=>{const s=document.createElement('span');s.textContent=t;sum.appendChild(s)});
+  p1.remove();p2.replaceWith(w);
+});
+p2.addEventListener('input',e=>{const f=e.target.closest('.fl');if(f)f.classList.remove('bad')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
