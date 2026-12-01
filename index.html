@@ -83,7 +83,7 @@ header.sc{border-color:var(--line);box-shadow:0 8px 30px -18px rgba(11,27,68,.35
 @keyframes float{50%{transform:translateY(-6px)}}
 @media(max-width:1180px){.toast{display:none}}
 .qf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#fh{font-size:24px;letter-spacing:-.02em}.fsub{font-size:15px;color:#5a6787;margin-top:6px;margin-bottom:22px}
+#fh{font-size:24px;letter-spacing:-.02em}.fsub{font-size:15px;color:#5a6787;margin-top:6px;margin-bottom:20px}
 .qf-step{font-size:13px;font-weight:600;color:var(--blue);background:#edf3ff;padding:5px 10px;border-radius:999px;white-space:nowrap}
 .qf-bar{height:4px;background:#eef1f7;border-radius:4px;margin:18px 0 20px;overflow:hidden}
 .qf-bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--blue),#5b95ff);border-radius:4px;transition:width .4s ease}
@@ -104,7 +104,12 @@ header.sc{border-color:var(--line);box-shadow:0 8px 30px -18px rgba(11,27,68,.35
 .sg:hover span{color:#0b1b44}
 .sg input:checked+span{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(11,27,68,.15)}
 .tile input:focus-visible+span,.sg input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
-.flds{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flds .fl:first-child{grid-column:1/-1}
+.fl select{width:100%;height:58px;padding:22px 44px 6px 15px;font:16px Inter,sans-serif;color:#0b1b44;background:#f7f9fd;border:1.5px solid #e3e9f3;border-radius:11px;appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.fl select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(10,87,214,.14)}
+.fl.sel span{top:8px;font-size:13px;color:#6b7896}.fl select:invalid{color:#6b7896}
+.fl.bad select{border-color:#c4231a}.seg.bad{box-shadow:0 0 0 1.5px #c4231a}
+.qf .ql{margin:16px 0 8px}
 .full{grid-column:1/-1}
 .fl{position:relative;display:block}
 .fl .fi{position:absolute;right:16px;top:19px;color:#9aa8c6;pointer-events:none;transition:color .15s}.fl input:focus~.fi{color:var(--blue)}
@@ -124,7 +129,7 @@ header.sc{border-color:var(--line);box-shadow:0 8px 30px -18px rgba(11,27,68,.35
 .ok-wrap h3{font-size:22px}.ok-wrap p{color:#5a6787;margin-top:8px;font-size:15px}
 .ok-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
 .ok-sum span{font-size:13px;font-weight:600;background:#edf3ff;color:var(--blue);padding:5px 10px;border-radius:999px}
-@media(max-width:420px){.qf{padding:20px}}
+@media(max-width:420px){.qf{padding:20px}.flds{grid-template-columns:minmax(0,1fr)}}
 
 /* verticals row */
 .verts{border-block:1px solid var(--line);background:var(--mist);padding:28px max(5vw,20px)}
@@ -256,6 +261,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
   <symbol id="i-pill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
@@ -294,7 +300,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
           <label class="fl"><input id="f-name" name="name" autocomplete="name" placeholder=" " required><span>Full name</span><svg class="fi" width="18" height="18" aria-hidden="true"><use href="#i-user"/></svg></label>
           <label class="fl"><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required><span>Phone number</span><svg class="fi" width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg></label>
           <label class="fl"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><span>Email address</span><svg class="fi" width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg></label>
+          <label class="fl sel full"><select id="f-ind" name="industry" required><option value="">Select your industry</option></select><span>Industry</span><svg class="fi" width="18" height="18" aria-hidden="true"><use href="#i-chev"/></svg></label>
         </div>
+        <p class="ql" id="l-type">What are you looking for?</p>
+        <div class="seg" role="radiogroup" aria-labelledby="l-type" id="seg-type"></div>
         <p class="err" id="err" role="alert"></p>
         <button type="submit" class="btn primary go">Get live calls <svg width="18" height="18"><use href="#i-arrow"/></svg></button>
         <p class="qf-note"><svg width="15" height="15"><use href="#i-shield"/></svg>We only use your details to contact you about NeedCalls.</p>
@@ -432,19 +441,24 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{cons
 
 /* contact form: preview only, nothing is sent */
 const form=document.getElementById('form'),err=document.getElementById('err');
+document.getElementById('f-ind').insertAdjacentHTML('beforeend',industries.map(([,n])=>`<option>${n}</option>`).join('')+'<option>Other</option>');
+document.getElementById('seg-type').innerHTML=['Phone leads','Web leads','Both'].map(o=>`<label class="sg"><input type="radio" name="type" value="${o}"><span>${o}</span></label>`).join('');
+const segT=document.getElementById('seg-type');segT.addEventListener('change',()=>{segT.classList.remove('bad');if(err.textContent.includes('looking'))err.textContent=''});
 form.addEventListener('submit',e=>{e.preventDefault();
   const req=[...form.querySelectorAll('[required]')];req.forEach(el=>el.closest('.fl').classList.toggle('bad',!el.value.trim()));
   const miss=req.filter(el=>!el.value.trim());
   if(miss.length){err.textContent='Please fill in: '+miss.map(el=>el.nextElementSibling.textContent).join(', ')+'.';miss[0].focus();return}
   const ph=document.getElementById('f-phone');if(ph.value.replace(/\D/g,'').length<10){ph.closest('.fl').classList.add('bad');err.textContent='Please enter a valid phone number.';ph.focus();return}
   const em=document.getElementById('f-email');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.closest('.fl').classList.add('bad');err.textContent='Please enter a valid email address.';em.focus();return}
+  const ty=form.querySelector('input[name="type"]:checked');if(!ty){segT.classList.add('bad');err.textContent='Please choose what you are looking for: phone leads, web leads or both.';segT.querySelector('input').focus();return}
   err.textContent='';
   const w=document.createElement('div');w.className='ok-wrap';
   w.innerHTML='<div class="ok-c"><svg width="32" height="32"><use href="#i-check"/></svg></div><h3></h3><p>This is a preview, so nothing was sent. On the live site your details will go straight to the NeedCalls team.</p>';
   w.querySelector('h3').textContent='Thanks, '+document.getElementById('f-name').value.trim().split(' ')[0]+'!';
+  const sum=document.createElement('div');sum.className='ok-sum';[document.getElementById('f-ind').value,ty.value].forEach(t=>{const x=document.createElement('span');x.textContent=t;sum.appendChild(x)});w.appendChild(sum);
   form.replaceChildren(w);
 });
-form.addEventListener('input',e=>{const f=e.target.closest('.fl');if(f)f.classList.remove('bad')});
+form.addEventListener('input',e=>{const f=e.target.closest('.fl');if(f)f.classList.remove('bad')});form.addEventListener('change',e=>{const f=e.target.closest('.fl');if(f)f.classList.remove('bad')});
 
 {const h=document.getElementById('hdr');const f=()=>h.classList.toggle('sc',scrollY>8);addEventListener('scroll',f,{passive:true});f();}
 document.getElementById('yr').textContent=new Date().getFullYear();
