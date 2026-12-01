@@ -27,12 +27,12 @@ def header(active):
       <div class="dd"><a class="dd-t" href="industries.html"{cur("industries")}>Industries {I("chev",14)}</a><div class="dd-m wide"><div class="dd-g ig">{di}</div><a class="dd-all" href="industries.html">View all industries {I("arrow",16)}</a></div></div>
       <a href="compliance.html"{cur("compliance")}>Compliance</a>
     </nav>
-    <div class="nav-r"><a class="login" href="#" aria-label="Customer log in">{I("user")}<span>Customer log in</span></a><a class="btn primary" href="index.html#form">Get live calls</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobnav" aria-label="Menu"><i></i><i></i><i></i></button></div>
+    <div class="nav-r"><a class="login" href="https://portal.needcalls.com/login" aria-label="Customer log in">{I("user")}<span>Customer log in</span></a><a class="btn primary" href="index.html#form">Get live calls</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobnav" aria-label="Menu"><i></i><i></i><i></i></button></div>
   </div>
   <div class="mob" id="mobnav" hidden>
     <a href="index.html">Home</a><a href="platform.html">Platform</a><a href="how-it-works.html">How it works</a>
     <span class="mob-h">Services</span><a href="services.html">All services</a>{mob}
-    <span class="mob-h">Company</span><a href="industries.html">Industries</a><a href="compliance.html">Compliance</a><a href="#">Customer log in</a>
+    <span class="mob-h">Company</span><a href="industries.html">Industries</a><a href="compliance.html">Compliance</a><a href="https://portal.needcalls.com/login">Customer log in</a>
     <a class="btn primary" href="index.html#form" style="margin-top:10px">Get live calls</a>
   </div>
 </header>'''
@@ -45,7 +45,7 @@ def footer():
       <div><a class="brand" href="index.html" aria-label="NeedCalls.com home"><img src="assets/needcalls-logo-white.png" alt="NeedCalls.com" width="218" height="28"></a><p style="margin-top:18px;max-width:36ch">Live calls, web leads and local marketing for businesses in every vertical.</p></div>
       <div><h4>Services</h4><ul>{sv}<li><a href="services.html">All services</a></li></ul></div>
       <div><h4>Industries</h4><ul>{fi}<li><a href="industries.html">All industries</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="industries.html">Industries</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="#">Customer log in</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="industries.html">Industries</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="https://portal.needcalls.com/login">Customer log in</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+18668491152">+1 (866) 849-1152</a></li><li><a href="mailto:Info@needcalls.com">Info@needcalls.com</a></li><li><a href="index.html#form">Request a proposal</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr">2026</span> NeedCalls.com. All rights reserved.</span><nav class="legal-l" aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a><a href="compliance.html#cp-consent">TCPA and consent</a></nav></div>
