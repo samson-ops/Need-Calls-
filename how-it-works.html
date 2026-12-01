@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How NeedCalls works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></g></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 11l4-4 4 2 3-2 4 1 5 3M2 11l7 7c.8.8 2 .8 2.8 0l1.2-1.2M22 10l-6 6-3-3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11l9-8 9 8v10H3z M9 21v-6h6v6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 5h14v11H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></g></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.6-2.4a4 4 0 0 0-5-5L2 10l8-8z"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V3h11v18M15 9h5v12M2 21h20"/><path d="M8 7h3M8 11h3M8 15h3" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 15.5l-8-5V4.5a1.5 1.5 0 0 0-3 0v6l-8 5v2l8-2.5V20l-2 1.5V23l3.5-1 3.5 1v-1.5L13 20v-5l8 2.5z"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+</svg>
+
+<div class="topbar"><div class="in"><span>Live calls and leads for every vertical</span><nav aria-label="Contact"><a href="tel:+18668491152"><svg width="15" height="15" aria-hidden="true"><use href="#i-phone"/></svg>+1 (866) 849-1152</a><a class="em" href="mailto:Info@needcalls.com"><svg width="15" height="15" aria-hidden="true"><use href="#i-mail"/></svg>Info@needcalls.com</a></nav></div></div>
+<header id="hdr">
+  <div class="nav">
+    <a class="brand" href="index.html" aria-label="NeedCalls.com home"><img class="lg-l" src="assets/needcalls-logo.png" alt="NeedCalls.com" width="234" height="30"><img class="lg-d" src="assets/needcalls-logo-white.png" alt="" width="234" height="30"></a>
+    <nav class="links" aria-label="Main"><a href="platform.html">Platform</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="index.html#services">Services</a><a href="index.html#industries">Industries</a><a href="index.html#why">Compliance</a></nav>
+    <div class="nav-r"><a class="login" href="#" aria-label="Customer log in"><svg width="18" height="18" aria-hidden="true"><use href="#i-user"/></svg><span>Customer log in</span></a><a class="btn primary" href="index.html#form">Get live calls</a></div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hw-hero">
+  <div class="wrap">
+    <div class="pf-intro">
+      <span class="pill"><b>How it works</b>Simple, pay-per-lead</span>
+      <h1>We run the marketing. <em>You pay per lead.</em></h1>
+      <p class="lede">NeedCalls handles everything it takes to make your phone ring: the campaigns, the ad spend, the tracking and the screening. You pay only for the live calls and web leads we deliver. That's it.</p>
+      <div class="cta"><a class="btn primary" href="index.html#form">Get live calls <svg width="18" height="18"><use href="#i-arrow"/></svg></a><a class="btn line" href="#process">See the full process</a></div>
+    </div>
+    <div class="eq" aria-label="We fund and run the marketing, screen every lead, and you pay only per delivered lead">
+      <div class="eq-card dark"><span class="eq-tag">We pay for</span><h3>Marketing and ad spend</h3><ul><li>Search and social ads</li><li>Media buying and creative</li><li>Call tracking and routing</li></ul></div>
+      <div class="eq-op" aria-hidden="true"><svg width="22" height="22"><use href="#i-arrow"/></svg></div>
+      <div class="eq-card"><span class="eq-tag">We handle</span><h3>Screening and delivery</h3><ul><li>Your areas, hours and caps</li><li>Duplicate and consent checks</li><li>Live transfer or CRM delivery</li></ul></div>
+      <div class="eq-op" aria-hidden="true"><svg width="22" height="22"><use href="#i-arrow"/></svg></div>
+      <div class="eq-card blue"><span class="eq-tag">You pay for</span><h3>Each lead you receive</h3><div class="eq-price"><div><svg width="18" height="18"><use href="#i-phone"/></svg>Per live call lead</div><div><svg width="18" height="18"><use href="#i-mail"/></svg>Per web lead</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head c"><span class="eyebrow">Who does what</span><h2>We carry the cost and the work</h2><p class="lede">You don't need an ad budget, an agency or a marketing team. Here's how the work splits.</p></div>
+    <div class="split">
+      <div class="sp us"><div class="sp-h"><img src="assets/needcalls-logo-white.png" alt="NeedCalls"><span>does</span></div>
+        <ul>
+          <li><svg width="18" height="18"><use href="#i-check"/></svg><div><b>Funds all advertising</b>Every dollar of ad spend comes from us, not you.</div></li>
+          <li><svg width="18" height="18"><use href="#i-check"/></svg><div><b>Builds and runs the campaigns</b>Targeting, creative, landing pages and bidding.</div></li>
+          <li><svg width="18" height="18"><use href="#i-check"/></svg><div><b>Tracks and screens every lead</b>Checks your rules, duplicates and consent before delivery.</div></li>
+          <li><svg width="18" height="18"><use href="#i-check"/></svg><div><b>Delivers in real time</b>Live transfers to your phones, web leads to your CRM.</div></li>
+          <li><svg width="18" height="18"><use href="#i-check"/></svg><div><b>Reports on everything</b>Every lead, call and recording in your platform login.</div></li>
+        </ul></div>
+      <div class="sp you"><div class="sp-h"><b>You</b><span>do</span></div>
+        <ul>
+          <li><svg width="18" height="18"><use href="#i-target"/></svg><div><b>Set your rules</b>Vertical, service areas, hours and daily caps.</div></li>
+          <li><svg width="18" height="18"><use href="#i-phone"/></svg><div><b>Answer and follow up</b>Talk to the customers we send and close the sale.</div></li>
+          <li><svg width="18" height="18"><use href="#i-dollar"/></svg><div><b>Pay per lead</b>Only for the live calls and web leads you receive.</div></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band mist" id="process">
+  <div class="wrap">
+    <div class="head c"><span class="eyebrow">The process</span><h2>From first call to a full pipeline</h2><p class="lede">Five steps, start to finish. Here's exactly what happens at each one.</p></div>
+    <ol class="proc" id="proc"></ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head c"><span class="eyebrow">Pricing</span><h2>Two ways to buy. One simple rule.</h2><p class="lede">You pay a set price per lead, agreed up front. No ad budget, no media markups, no paying for clicks that never call.</p></div>
+    <div class="price2">
+      <article class="pc"><span class="ic"><svg width="22" height="22"><use href="#i-phone"/></svg></span><h3>Live call leads</h3><p>A real consumer, on the phone, transferred to your team in real time.</p>
+        <div class="pc-rule"><b>You pay when</b>the call connects and meets the duration and qualification rules we agree on.</div>
+        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>Call recording included</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Caller details on screen</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Short and duplicate calls not billed</li></ul></article>
+      <article class="pc"><span class="ic"><svg width="22" height="22"><use href="#i-mail"/></svg></span><h3>Web leads</h3><p>A consumer who filled in a form asking to hear from a provider like you.</p>
+        <div class="pc-rule"><b>You pay when</b>a verified lead is delivered to your CRM, inbox or phone.</div>
+        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>Phone and email validated</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Delivered the moment it's submitted</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Invalid leads can be returned</li></ul></article>
+    </div>
+    <p class="price-note">Your price per lead depends on your vertical, service area and volume. <a href="index.html#form">Request a quote</a> or call <a href="tel:+18668491152">+1 (866) 849-1152</a>.</p>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap faq-wrap">
+    <div><span class="eyebrow">Questions</span><h2>Frequently asked</h2><p class="lede">Can't find your answer? Call us at <a href="tel:+18668491152">+1 (866) 849-1152</a> or email <a href="mailto:Info@needcalls.com">Info@needcalls.com</a>.</p></div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="cta-box">
+    <div>
+      <h2>Let us do the marketing</h2>
+      <p>Tell us your vertical and how many leads you can handle. We'll take it from there.</p>
+      <div class="cta"><a class="btn white" href="index.html#form">Get live calls <svg width="18" height="18"><use href="#i-arrow"/></svg></a><a class="btn ghost" href="platform.html">See the platform</a></div>
+    </div>
+    <dl>
+      <div><dt>Call us</dt><dd><a href="tel:+18668491152">+1 (866) 849-1152</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:Info@needcalls.com">Info@needcalls.com</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="brand" href="index.html" aria-label="NeedCalls.com home"><img src="assets/needcalls-logo-white.png" alt="NeedCalls.com" width="218" height="28"></a><p style="margin-top:18px;max-width:36ch">Live inbound calls and verified leads for businesses in every vertical.</p></div>
+      <div><h4>Services</h4><ul><li><a href="index.html#services">Pay-per-call</a></li><li><a href="index.html#services">Exclusive leads</a></li><li><a href="platform.html">Platform</a></li></ul></div>
+      <div><h4>Industries</h4><ul><li><a href="index.html#industries">Home services</a></li><li><a href="index.html#industries">Insurance</a></li><li><a href="index.html#industries">Legal</a></li><li><a href="index.html#industries">All verticals</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+18668491152">+1 (866) 849-1152</a></li><li><a href="mailto:Info@needcalls.com">Info@needcalls.com</a></li></ul><h4 style="margin-top:24px">Company</h4><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="index.html#why">Compliance</a></li><li><a href="index.html#contact">Contact sales</a></li><li><a href="#">Customer log in</a></li><li><a href="index.html#form">Become a buyer</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> NeedCalls.com. All rights reserved.</span><span>Privacy policy · Terms of service · TCPA disclosure</span></div>
+  </div>
+</footer>
+<script>
+{
+const ico=(id,s=20)=>`<svg width="${s}" height="${s}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const steps=[
+["phone","Kickoff call","We learn your business and agree on the details of your campaign.",["Your vertical and services","Service areas and business hours","Daily and monthly caps","What counts as a qualified lead","Your price per lead"],"Tell us what a great customer looks like."],
+["target","Campaign build","Our team builds and funds the marketing that will generate your leads.",["Ads on search, social and partner sites","Landing pages and call tracking numbers","Screening questions and routing rules","Delivery set up to your phones and CRM"],"Nothing. We handle the build."],
+["filter","Launch and screening","Your campaign goes live and every call and form fill is checked before it reaches you.",["Service area and hours check","Duplicate and repeat-caller filtering","Consent captured and recorded","Your qualifying questions applied"],"Make sure your team is ready to answer."],
+["plug","Real-time delivery","Qualified leads go straight to you the moment they happen.",["Live calls transferred to your team","Web leads sent to your CRM, email or text","Every lead visible in your platform login","Recordings available on phone leads"],"Answer the phone and follow up fast."],
+["chart","Billing and optimization","You're billed per lead delivered, and we keep tuning the campaign.",["Simple per-lead billing","Reporting on every lead and call","Volume adjusted up or down on request","Invalid leads reviewed and credited"],"Tell us when you want more, or less."]];
+document.getElementById('proc').innerHTML=steps.map(([i,t,d,l,y],k)=>`<li class="ps"><div class="ps-n"><span>${k+1}</span></div><div class="ps-c"><div class="ps-t"><span class="ic">${ico(i,22)}</span><div><small>Step ${k+1}</small><h3>${t}</h3></div></div><p>${d}</p><div class="ps-g"><div><h4>What happens</h4><ul>${l.map(x=>`<li>${ico('check',16)}${x}</li>`).join('')}</ul></div><div class="ps-y"><h4>Your part</h4><p>${y}</p></div></div></div></li>`).join('');
+const faq=[["Who pays for the advertising?","We do. NeedCalls funds and manages all of the marketing and ad spend. You only pay for the leads we deliver."],
+["What's the difference between a live call lead and a web lead?","A live call lead is a consumer on the phone, transferred to your team in real time. A web lead is a consumer who filled in a form, delivered to your CRM, inbox or phone the moment they submit it."],
+["What counts as a billable call?","We agree on the rules up front, such as a minimum call duration and your qualifying questions. Calls that don't meet them, including duplicates and out-of-area callers, aren't billed."],
+["Can I choose where and when I get leads?","Yes. You set the service areas, business hours and daily caps, and you can change them or pause at any time."],
+["What happens if I get a bad lead?","Leads that don't meet the agreed criteria can be flagged in your platform login and reviewed for credit."],
+["Are the leads exclusive?","Talk to us about your vertical. We'll explain exactly how leads are sold and delivered for your campaign before you start."],
+["How do I see my leads?","Every customer gets their own login to the NeedCalls platform, with every lead, call and recording, plus delivery to your CRM."]];
+document.getElementById('faq').innerHTML=faq.map(([q,a],k)=>`<details${k===0?' open':''}><summary>${q}<span aria-hidden="true">${ico('chev',18)}</span></summary><p>${a}</p></details>`).join('');
+{const h=document.getElementById('hdr');const f=()=>h.classList.toggle('sc',scrollY>8);addEventListener('scroll',f,{passive:true});f();}
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
