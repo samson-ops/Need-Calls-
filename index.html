@@ -219,15 +219,41 @@ header.sc{border-color:var(--line);box-shadow:0 8px 30px -18px rgba(11,27,68,.35
 @media(max-width:860px){.svcs{grid-template-columns:minmax(0,1fr)}}
 
 /* industries */
-.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ind{border-radius:16px;border:1px solid var(--line);background:var(--card);padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s,border-color .2s}
-.ind:hover{transform:translateY(-3px);border-color:var(--blue2);box-shadow:0 20px 40px -26px rgba(11,27,68,.45)}
-.ind h3{font-size:17px}.ind p{color:var(--muted);font-size:14px;margin-top:4px;line-height:1.5}
-.ind.more{background:linear-gradient(140deg,#0a57d6,#0b1b44);color:#fff;border-color:transparent;text-decoration:none}
-.ind.more .ic{background:rgba(255,255,255,.14);color:#fff}.ind.more p{color:#d3def6}
-@media(max-width:1000px){.inds{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.ind{padding:16px}.ind h3{font-size:16px}}
+.indb{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.indb::before{content:"";position:absolute;width:1000px;height:700px;left:-300px;bottom:-400px;background:radial-gradient(closest-side,rgba(77,139,255,.22),transparent);pointer-events:none}
+.indb .wrap{position:relative}
+.ind-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.ind-head .eyebrow{color:var(--sky)}.ind-head h2{margin-top:12px}.ind-head .lede{color:#b7c4e3}
+.ind-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.ind-list{display:flex;flex-wrap:wrap;gap:8px}
+.itab{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.04);text-decoration:none;white-space:nowrap;color:#c9d5ef;font:500 15px Inter,sans-serif;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.itab svg{flex:none;color:#7f9fd9;transition:color .15s}
+.itab:hover{background:rgba(255,255,255,.07);color:#fff}
+.itab[aria-selected=true]{background:#fff;border-color:#fff;color:#0b1b44;font-weight:600;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.itab[aria-selected=true] svg{color:var(--blue)}
+.itab.more{color:var(--sky);font-weight:600}
+.ind-panel{border-radius:24px;background:#fff;color:#0b1b44;padding:clamp(28px,4vw,48px);box-shadow:0 40px 80px -36px rgba(0,0,0,.7)}
+.ip-anim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,72px);align-items:start}
+.ip-top{display:flex;align-items:center;gap:18px}
+.ip-ic{display:grid;place-items:center;width:68px;height:68px;border-radius:18px;background:linear-gradient(145deg,#2f73e6,#0a57d6 50%,#0b1b44);color:#fff;box-shadow:0 14px 28px -12px rgba(10,87,214,.8);flex:none}
+.ip-top small{display:block;font-size:13px;font-weight:600;color:var(--blue)}
+.ip-top h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em}
+.ip-l>p{font-size:17px;color:#516083;margin-top:20px;max-width:52ch}
+.ip-grid{display:grid;gap:24px;padding-left:clamp(0px,3vw,40px);border-left:1px solid #e9eef6}
+.ip-av{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ip-grid h4{margin:0 0 12px;font:600 14px Inter,sans-serif;color:#0b1b44}
+.ip-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ip-chips span{font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:#f3f6fb;border:1px solid #e3e9f3;color:#33415f}
+.ip-av{display:grid;gap:8px}
+.ip-av div{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;padding:10px 12px;border-radius:12px;background:#f3f6fb;border:1px solid #e3e9f3}
+.ip-av .ic{width:30px;height:30px;border-radius:8px;background:#e3f6ee;color:var(--ok)}
+.ip-cta{padding-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ip-cta span{font-size:14px;color:#516083}
+.ip-anim{animation:paneIn .3s ease}
+@media(max-width:980px){.ind-head{grid-template-columns:minmax(0,1fr)}.ind-wrap{grid-template-columns:minmax(0,1fr)}
+  .ind-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ind-list::-webkit-scrollbar{display:none}
+  .itab{flex:none;scroll-snap-align:start}.ind-list{flex-wrap:nowrap}.ip-anim{grid-template-columns:minmax(0,1fr)}.ip-grid{padding:24px 0 0;border-left:0;border-top:1px solid #e9eef6}}
+@media(max-width:600px){.ip-av{grid-template-columns:minmax(0,1fr)}.ip-top{align-items:flex-start}.ip-ic{width:56px;height:56px;border-radius:14px}}
 
 /* why */
 .mist{background:var(--mist)}
@@ -410,10 +436,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band" id="industries">
+<section class="band indb" id="industries">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Industries</span><h2>Calls for virtually any vertical</h2><p class="lede">If your customers pick up the phone before they buy, we can build a campaign for you. Here are some of the verticals we source calls and leads for.</p></div>
-    <div class="inds" id="inds"></div>
+    <div class="ind-head"><div><span class="eyebrow">Industries</span><h2>Calls and leads for virtually any vertical</h2></div><p class="lede">If your customers pick up the phone before they buy, we can build a campaign for you. Choose a vertical to see what we deliver.</p></div>
+    <div class="ind-wrap">
+      <div class="ind-list" role="tablist" aria-label="Verticals" id="ind-list"></div>
+      <div class="ind-panel" role="tabpanel" id="ind-panel" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
@@ -455,8 +484,35 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <script>
 {
 const ico=(id,s=22)=>`<svg width="${s}" height="${s}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const industries=[["home","Home services","Roofing, HVAC, plumbing, remodeling"],["truck","Auto transport","Car shipping and vehicle moves"],["heart","Health insurance","ACA, individual and family plans"],["pill","Medicare","Advantage, supplement and Part D"],["car","Auto insurance","Quotes and policy switching"],["shield","Life and final expense","Term, whole life and burial"],["scale","Legal","Personal injury, mass tort, family"],["sun","Solar and energy","Residential solar and efficiency"],["dollar","Debt and finance","Debt relief, tax relief, loans"],["lock","Home security","Alarms, cameras and monitoring"],["building","Real estate and mortgage","Buyers, sellers and refinancing"],["tool","Home improvement","Windows, bath, kitchen, flooring"],["cap","Education","Degree and training programs"],["plane","Travel","Vacation and booking inquiries"],["brief","Business services","B2B services and software"]];
-document.getElementById('inds').innerHTML=industries.map(([i,n,d])=>`<article class="ind"><span class="ic">${ico(i,22)}</span><div><h3>${n}</h3><p>${d}</p></div></article>`).join('')+`<a class="ind more" href="#form"><span class="ic">${ico('arrow',22)}</span><div><h3>Don't see yours?</h3><p>Tell us your vertical and we'll build a campaign.</p></div></a>`;
+const industries=[
+["home","Home services","Homeowners calling about repairs, replacements and installs, routed to contractors by ZIP code and job type.",["Roofing","HVAC","Plumbing","Electrical","Remodeling","Water damage"]],
+["truck","Auto transport","Customers who need a vehicle shipped, connected with carriers and brokers while they're comparing quotes.",["Open transport","Enclosed transport","Door-to-door","Cross-country"]],
+["heart","Health insurance","Consumers shopping for coverage, connected to licensed agents and agencies with consent captured up front.",["ACA marketplace","Individual and family","Short-term","Supplemental"]],
+["pill","Medicare","Seniors comparing plans, routed to licensed agents during enrollment periods and year-round.",["Medicare Advantage","Supplement","Part D","Special enrollment"]],
+["car","Auto insurance","Drivers shopping for a better rate or a new policy, ready to talk to an agent or carrier.",["New policies","Switching carriers","Non-standard","Commercial auto"]],
+["shield","Life and final expense","Consumers planning for their family's future, connected to agents who can quote and close.",["Term life","Whole life","Final expense","Burial insurance"]],
+["scale","Legal","People who need an attorney now, screened on case type and jurisdiction before they reach your intake team.",["Personal injury","Mass tort","Family law","Workers' comp","Criminal defense"]],
+["sun","Solar and energy","Homeowners interested in cutting energy costs, qualified on ownership, roof and utility before transfer.",["Residential solar","Battery storage","Energy efficiency"]],
+["dollar","Debt and finance","Consumers looking for financial relief or funding, screened on debt level and eligibility.",["Debt relief","Tax relief","Personal loans","Credit repair"]],
+["lock","Home security","Homeowners and renters ready to protect their property, connected to dealers and installers.",["Alarm systems","Cameras","Smart home","Monitoring"]],
+["building","Real estate and mortgage","Buyers, sellers and homeowners exploring a move or a refinance, routed to agents and lenders.",["Home buyers","Home sellers","Refinance","Reverse mortgage"]],
+["tool","Home improvement","Homeowners planning projects, matched to contractors who serve their area and project size.",["Windows and doors","Bath and kitchen","Flooring","Gutters","Siding"]],
+["cap","Education","Prospective students exploring programs, connected with schools and admissions teams.",["Degree programs","Trade schools","Online learning"]],
+["plane","Travel","Travelers ready to book, connected to agencies and providers while they're planning.",["Vacation packages","Cruises","Timeshare"]],
+["brief","Business services","Businesses looking for vendors and solutions, routed to B2B sales teams.",["Merchant services","Business funding","Software","Telecom"]]];
+const indList=document.getElementById('ind-list'),indPanel=document.getElementById('ind-panel');
+indList.innerHTML=industries.map(([i,n],k)=>`<button class="itab" role="tab" id="itab-${k}" aria-controls="ind-panel" aria-selected="${k===0}" tabindex="${k===0?0:-1}" data-k="${k}">${ico(i,20)}${n}</button>`).join('')+`<a class="itab more" href="#form">${ico('arrow',20)}Don't see yours? Ask us</a>`;
+const showInd=k=>{const [i,n,d,x]=industries[k];
+  indList.querySelectorAll('[role=tab]').forEach(t=>{const on=+t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+  indPanel.setAttribute('aria-labelledby','itab-'+k);
+  indPanel.innerHTML=`<div class="ip-anim"><div class="ip-l"><div class="ip-top"><span class="ip-ic">${ico(i,32)}</span><div><small>Vertical</small><h3>${n}</h3></div></div><p>${d}</p>
+  <div class="ip-cta"><a class="btn primary" href="#form" data-ind="${n}">Get ${n.toLowerCase()} leads ${ico('arrow',18)}</a><span>Pay only for leads that qualify.</span></div></div>
+  <div class="ip-grid"><div><h4>Common campaigns</h4><div class="ip-chips">${x.map(t=>`<span>${t}</span>`).join('')}</div></div>
+  <div><h4>Available as</h4><div class="ip-av"><div><span class="ic">${ico('phone',16)}</span>Phone leads</div><div><span class="ic">${ico('mail',16)}</span>Web leads</div></div></div></div></div>`;};
+indList.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t){showInd(+t.dataset.k);t.scrollIntoView({block:'nearest',inline:'nearest'})}});
+indList.addEventListener('keydown',e=>{const t=e.target.closest('[role=tab]');if(!t)return;const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const k=(+t.dataset.k+d+industries.length)%industries.length;showInd(k);document.getElementById('itab-'+k).focus()});
+indPanel.addEventListener('click',e=>{const a=e.target.closest('[data-ind]');if(a){const s=document.getElementById('f-ind');if(s){s.value=a.dataset.ind;s.closest('.fl').classList.remove('bad')}}});
+showInd(0);
 const mq=industries.map(([i,n])=>`<li>${ico(i,22)}${n}</li>`).join('');document.getElementById('marq').innerHTML=mq+mq.replace(/<li>/g,'<li aria-hidden="true">');
 const whys=[["target","Precise targeting","Filter by ZIP code, state, time of day and your own qualifying questions."],
 ["filter","Screened before you pay","Duplicate, out-of-area and short calls are filtered so budget goes to real conversations."],
