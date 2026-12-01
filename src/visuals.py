@@ -23,7 +23,7 @@ V["seo"]=f'''<div class="vx vx-seo">
   <div class="vx-card spark"><span>Organic visibility</span><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 L25 50 L50 46 L75 44 L100 36 L125 30 L150 22 L175 16 L200 8" fill="none" stroke="#12a36b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
 </div>'''
 V["ppc"]=f'''<div class="vx vx-ppc">
-  <div class="vx-card ad"><small><b>Sponsored</b> · yourbusiness.com</small><h4>24/7 Emergency Plumber | Fast Local Service</h4><p>Licensed plumbers on call now. Upfront pricing. Serving the whole metro area.</p>
+  <div class="vx-card ad"><small><b>Sponsored</b> · yourbusiness.com</small><b class="ad-h">24/7 Emergency Plumber | Fast Local Service</b><p>Licensed plumbers on call now. Upfront pricing. Serving the whole metro area.</p>
     <div class="adx"><span>{I("phone",14)}Call now</span><span>Get a quote</span><span>Service areas</span></div></div>
   <div class="vx-card metrics"><b>Campaign focus</b>
     <div class="mb"><span>Calls</span><i style="--w:86%"></i></div><div class="mb"><span>Form leads</span><i style="--w:64%"></i></div><div class="mb"><span>Wasted spend</span><i class="lo" style="--w:14%"></i></div></div>

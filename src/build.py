@@ -6,11 +6,13 @@ sys.path.insert(0,SRC)
 from services_data import SERVICES
 from visuals import V
 from industries_data import INDUSTRIES
+from pages_legal import compliance_main,terms_main,privacy_main
+DOMAIN='https://needcalls.com/'
 SVC={x['slug']:x for x in SERVICES}
 rd=lambda n: open(f'{SRC}/{n}').read()
 def I(n,s=18): return f'<svg width="{s}" height="{s}" aria-hidden="true"><use href="#i-{n}"/></svg>'
 css=open(SITE+'/assets/site.css').read(); ver=hashlib.md5(css.encode()).hexdigest()[:8]
-TOPBAR='<div class="topbar"><div class="in"><span>Live calls and leads for every vertical</span><nav aria-label="Contact"><a href="tel:+18668491152">'+I("phone",15)+'+1 (866) 849-1152</a><a class="em" href="mailto:Info@needcalls.com">'+I("mail",15)+'Info@needcalls.com</a></nav></div></div>'
+TOPBAR='<a class="skip" href="#top">Skip to content</a><div class="topbar"><div class="in"><span>Live calls and leads for every vertical</span><nav aria-label="Contact"><a href="tel:+18668491152">'+I("phone",15)+'+1 (866) 849-1152</a><a class="em" href="mailto:Info@needcalls.com">'+I("mail",15)+'Info@needcalls.com</a></nav></div></div>'
 def header(active):
     dd=''.join(f'<a href="{s["file"]}"><span class="ic">{I(s["icon"],18)}</span><span><b>{s["name"]}</b>{s["short"]}</span></a>' for s in SERVICES)
     cur=lambda k:' aria-current="page"' if k==active else ''
@@ -23,14 +25,14 @@ def header(active):
       <a href="platform.html"{cur("platform")}>Platform</a><a href="how-it-works.html"{cur("how")}>How it works</a>
       <div class="dd"><a class="dd-t" href="services.html"{cur("services")}>Services {I("chev",14)}</a><div class="dd-m"><div class="dd-g">{dd}</div><a class="dd-all" href="services.html">Compare all services {I("arrow",16)}</a></div></div>
       <div class="dd"><a class="dd-t" href="industries.html"{cur("industries")}>Industries {I("chev",14)}</a><div class="dd-m wide"><div class="dd-g ig">{di}</div><a class="dd-all" href="industries.html">View all industries {I("arrow",16)}</a></div></div>
-      <a href="index.html#why">Compliance</a>
+      <a href="compliance.html"{cur("compliance")}>Compliance</a>
     </nav>
     <div class="nav-r"><a class="login" href="#" aria-label="Customer log in">{I("user")}<span>Customer log in</span></a><a class="btn primary" href="index.html#form">Get live calls</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobnav" aria-label="Menu"><i></i><i></i><i></i></button></div>
   </div>
   <div class="mob" id="mobnav" hidden>
     <a href="index.html">Home</a><a href="platform.html">Platform</a><a href="how-it-works.html">How it works</a>
     <span class="mob-h">Services</span><a href="services.html">All services</a>{mob}
-    <span class="mob-h">Company</span><a href="industries.html">Industries</a><a href="index.html#why">Compliance</a><a href="#">Customer log in</a>
+    <span class="mob-h">Company</span><a href="industries.html">Industries</a><a href="compliance.html">Compliance</a><a href="#">Customer log in</a>
     <a class="btn primary" href="index.html#form" style="margin-top:10px">Get live calls</a>
   </div>
 </header>'''
@@ -43,10 +45,10 @@ def footer():
       <div><a class="brand" href="index.html" aria-label="NeedCalls.com home"><img src="assets/needcalls-logo-white.png" alt="NeedCalls.com" width="218" height="28"></a><p style="margin-top:18px;max-width:36ch">Live calls, web leads and local marketing for businesses in every vertical.</p></div>
       <div><h4>Services</h4><ul>{sv}<li><a href="services.html">All services</a></li></ul></div>
       <div><h4>Industries</h4><ul>{fi}<li><a href="industries.html">All industries</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="industries.html">Industries</a></li><li><a href="index.html#why">Compliance</a></li><li><a href="#">Customer log in</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="platform.html">Platform</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="industries.html">Industries</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="#">Customer log in</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+18668491152">+1 (866) 849-1152</a></li><li><a href="mailto:Info@needcalls.com">Info@needcalls.com</a></li><li><a href="index.html#form">Request a proposal</a></li></ul></div>
     </div>
-    <div class="legal"><span>© <span id="yr">2026</span> NeedCalls.com. All rights reserved.</span><span>Privacy policy · Terms of service · TCPA disclosure</span></div>
+    <div class="legal"><span>© <span id="yr">2026</span> NeedCalls.com. All rights reserved.</span><nav class="legal-l" aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a><a href="compliance.html#cp-consent">TCPA and consent</a></nav></div>
   </div>
 </footer>'''
 COMMON_JS='''{const h=document.getElementById('hdr');const f=()=>h.classList.toggle('sc',scrollY>8);addEventListener('scroll',f,{passive:true});f();
@@ -260,14 +262,44 @@ PAGES=[("index.html","home","","NeedCalls | Live calls and leads for every verti
  ("services.html","all-services","services","NeedCalls services",services_main(),"")]+[
  (s["file"],s["slug"],"services",f'{s["name"]} | NeedCalls',service_main(s),"") for s in SERVICES]+[
  ("industries.html","all-industries","industries","Industries | NeedCalls",industries_main(),"")]+[
- (d["file"],d["slug"],"industries",f'{d["name"]} leads | NeedCalls',industry_main(d),"") for d in INDUSTRIES]
+ (d["file"],d["slug"],"industries",f'{d["name"]} leads | NeedCalls',industry_main(d),"") for d in INDUSTRIES]+[
+ ("compliance.html","compliance","compliance","Compliance | NeedCalls",compliance_main(cta("Questions about compliance?","Talk to our team about consent, Do Not Call, recording or the standards for your vertical.")),""),
+ ("terms.html","terms","","Terms and Conditions | NeedCalls",terms_main(),""),
+ ("privacy.html","privacy","","Privacy Policy | NeedCalls",privacy_main(),"")]
+DESC={"index.html":"Live phone calls and web leads for every vertical. We fund the marketing, screen every lead and you pay only for qualified results.",
+ "platform.html":"Watch every call and lead arrive live in your own NeedCalls customer portal, with recordings and real-time delivery to your CRM.",
+ "how-it-works.html":"How NeedCalls works: we run and pay for the marketing, screen every caller and lead, and you pay only per qualified call or web lead.",
+ "services.html":"Pay per call, pay per web lead, SEO, PPC and local business optimization. Compare NeedCalls services and find the right mix.",
+ "industries.html":"Live calls and web leads for home services, insurance, Medicare, legal, solar, auto transport and more. Explore the industries we serve.",
+ "compliance.html":"How NeedCalls handles TCPA consent, one-to-one consent, Do Not Call scrubbing, call recording, state rules, lead sourcing and data security.",
+ "terms.html":"Terms and Conditions for the NeedCalls.com website and services.",
+ "privacy.html":"How NeedCalls collects, uses, shares and protects personal information, and the privacy choices available to you."}
+for x in SERVICES: DESC[x["file"]]=x["lede"]
+for d in INDUSTRIES: DESC[d["file"]]=f'{d["name"]} leads and live calls. '+d["lede"]
+def cut(t,n=160): return t if len(t)<=n else t[:t.rfind(' ',0,n-1)].rstrip(',.')+'.'
 sprite=rd('sprite.html')
-def head(title): return f'''<!DOCTYPE html>
+def head(title,fn=None):
+    seo=''
+    if fn:
+        url=DOMAIN+('' if fn=='index.html' else fn); d=html.escape(cut(DESC[fn]))
+        seo=f'''<meta name="description" content="{d}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NeedCalls.com">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{d}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1B44">
+'''
+        if fn in ('terms.html','privacy.html'): pass
+        if fn=='index.html': seo+='<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NeedCalls.com","url":"https://needcalls.com/","logo":"https://needcalls.com/assets/needcalls-logo.png","email":"Info@needcalls.com","telephone":"+1-866-849-1152"}</script>\n'
+    return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+{seo}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -276,7 +308,8 @@ def head(title): return f'''<!DOCTYPE html>
 <body>
 '''
 for fn,vid,act,title,main,js in PAGES:
-    out=head(title)+sprite+TOPBAR+'\n'+header(act)+'\n\n<main id="top">\n'+main+'</main>\n\n'+footer()+'\n\n<script>\n{\n'+js+'\n'+COMMON_JS+'\n}\n</script>\n</body>\n</html>\n'
+    out=head(title,fn)+sprite+TOPBAR+'\n'+header(act)+'\n\n<main id="top">\n'+main+'</main>\n\n'+footer()+'\n\n<script>\n{\n'+js+'\n'+COMMON_JS+'\n}\n</script>\n</body>\n</html>\n'
+    out=re.sub(r'<svg(?![^>]*(?:aria-hidden|role=))','<svg aria-hidden="true"',out)
     open(f'{SITE}/{fn}','w').write(out)
 # ---- single-file preview with hash-routed views ----
 L='data:image/png;base64,'+base64.b64encode(open(SITE+'/assets/needcalls-logo.png','rb').read()).decode()
@@ -299,6 +332,7 @@ addEventListener('hashchange',route);route();
 }
 </script>'''
 pv=head("NeedCalls homepage")+sprite+TOPBAR+'\n'+header("")+'\n<main id="top">\n'+views+'</main>\n'+footer()+'\n'+scripts+'<script>\n{\n'+COMMON_JS+'\n}\n</script>\n'+router+'\n</body>\n</html>\n'
+pv=re.sub(r'<svg(?![^>]*(?:aria-hidden|role=))','<svg aria-hidden="true"',pv)
 pv=re.sub(r'<link rel="stylesheet" href="assets/site\.css[^"]*">',lambda m:'<style>\n'+css+'</style>',pv)
 fmap={p[0]:p[1] for p in PAGES}
 pv=re.sub(r'href="([a-z-]+\.html)#([^"]+)"',lambda m:f'href="#{m[2]}"',pv)
@@ -307,5 +341,9 @@ pv=pv.replace(' aria-current="page"','').replace(str([d['file'] for d in INDUSTR
 pv=pv.replace('src="assets/needcalls-logo-white.png"',f'src="{LW}"').replace('src="assets/needcalls-logo.png"',f'src="{L}"')
 assert 'assets/' not in pv and not re.search(r'href="[^"#]*\.html',pv)
 ids=re.findall(r'\sid="([^"]+)"',pv); dup=sorted({i for i in ids if ids.count(i)>1})
+open(SITE+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{DOMAIN}{"" if p[0]=="index.html" else p[0]}</loc></url>\n' for p in PAGES)+'</urlset>\n')
+open(SITE+'/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}sitemap.xml\n')
+nf=head("Page not found | NeedCalls").replace('href="assets/','href="/assets/')+sprite+TOPBAR+header("").replace('href="','href="/').replace('href="/#','href="#').replace('href="/tel','href="tel').replace('src="assets','src="/assets')+'''<main id="top"><section class="hw-hero"><div class="wrap"><div class="pf-intro"><span class="pill"><b>404</b>Page not found</span><h1>We couldn't find <em>that page.</em></h1><p class="lede">The page may have moved. Head back to the homepage or call us at <a href="tel:+18668491152">+1 (866) 849-1152</a>.</p><div class="cta"><a class="btn primary" href="/">Back to homepage</a><a class="btn line" href="/industries.html">Browse industries</a></div></div></div></section></main><script>{'''+COMMON_JS.replace("document.getElementById('yr').textContent=new Date().getFullYear();","")+'''}</script></body></html>\n'''
+open(SITE+'/404.html','w').write(re.sub(r'<svg(?![^>]*(?:aria-hidden|role=))','<svg aria-hidden="true"',nf))
 os.makedirs(PREV,exist_ok=True); open(PREV+'/index.html','w').write(pv)
 print('pages',len(PAGES),'preview bytes',len(pv),'dup ids',dup)
