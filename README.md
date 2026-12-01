@@ -6,6 +6,6 @@ Homepage for NeedCalls.com: live inbound calls (pay-per-call) and exclusive lead
 - `assets/needcalls-logo.png` and `assets/needcalls-logo-white.png` are the cropped, transparent logos (the page embeds them inline).
 
 ## Before launch
-- Replace the placeholder phone number, email and hours in the contact section.
+- Link the "Customer log in" button to your customer portal (currently "#").
 - Connect the quote form (top of the page) to your inbox or CRM. Right now it validates input and shows a thank-you screen, but sends nothing.
 - The call feed in the closing section is sample data for illustration.
