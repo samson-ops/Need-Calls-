@@ -2,8 +2,8 @@
 
 Homepage for NeedCalls.com: live inbound calls (pay-per-call) and exclusive leads for home services, auto transport and health insurance.
 
-- `index.html` is the full single-page site (HTML, CSS and JS in one file). Open it in a browser or serve it with any static host, such as GitHub Pages.
-- `assets/needcalls-logo.png` and `assets/needcalls-logo-white.png` are the cropped, transparent logos (the page embeds them inline).
+- `index.html` is the homepage and `platform.html` is the Platform page. Both share `assets/site.css`. Open them in a browser or serve the folder with any static host, such as GitHub Pages.
+- `assets/needcalls-logo.png` and `assets/needcalls-logo-white.png` are the cropped, transparent logos.
 
 ## Before launch
 - Link the "Customer log in" button to your customer portal (currently "#").
